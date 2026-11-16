@@ -133,3 +133,6 @@ scripts/bump-core.sh            # Tools auf gepushten Core heben (verweigert bei
 2. CI des CLI-Repos (Submodule `missionctl`) nach `ae3375b` prüfen; healthctl (`dcc49fc`) und postctl (`b613b4d`) sind grün.
 3. `proposals/healthctl` und `proposals/investctl` als „umgesetzt“ markieren.
 4. Entscheiden, welche Roadmap-Punkte aus C/D als Nächstes drankommen.
+
+## Nachtrag 2026-11-16 (Obsidian)
+- Obsidian-Begleiter in eigenem Projekt `~/Developing/Projects/missionctl-obsidian/` (Theme, Plugin „missionctl for Obsidian“ 0.1.0, Studien-Vault). Protokoll dort in `stage.md`, Plan in `PLAN.md`. Nichts veröffentlicht.
