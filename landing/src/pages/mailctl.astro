@@ -17,14 +17,14 @@ const features = [
   { title: "Compose & Reply", title_de: "Verfassen & Antworten", desc: "Compose new emails or reply to threads directly from the terminal. Supports template variables for personalization.", desc_de: "Neue E-Mails verfassen oder direkt aus dem Terminal auf Threads antworten. Unterstützt Template-Variablen zur Personalisierung." },
   { title: "AI Draft Reply (Bundle)", title_de: "KI-Antwortentwurf (Bundle)", desc: "Press \"a\" on an open email and get a drafted reply — via Anthropic, OpenAI, a free Gemini key, or a local Ollama model. Unlocks with the missionctl Bundle.", desc_de: "Drücke \"a\" bei einer geöffneten E-Mail und erhalte einen Antwortentwurf — via Anthropic, OpenAI, einem kostenlosen Gemini-Key oder einem lokalen Ollama-Modell. Schaltet mit dem missionctl-Bundle frei." },
   { title: "Apple Mail & Thunderbird Sync", title_de: "Apple-Mail- & Thunderbird-Sync", desc: "Syncs your inbox to a local SQLite database — Apple Mail on macOS, Thunderbird on Linux (beta, in testing). All data stays on your machine — no IMAP credentials sent anywhere.", desc_de: "Synchronisiert deinen Posteingang in eine lokale SQLite-Datenbank — Apple Mail unter macOS, Thunderbird unter Linux (Beta, in der Testphase). Alle Daten bleiben auf deinem Rechner — keine IMAP-Zugangsdaten werden irgendwohin gesendet." },
-  { title: "MCP Server", title_de: "MCP-Server", desc: "6 MCP tools expose your email to Claude Desktop. AI can read, search, compose, and send — with your approval.", desc_de: "6 MCP-Tools stellen deine E-Mails für Claude Desktop bereit. Die KI kann lesen, suchen, verfassen und senden — mit deiner Zustimmung." },
+  { title: "MCP Server", title_de: "MCP-Server", desc: "7 MCP tools expose your email to Claude Desktop. AI can read, search, compose, and send — with your approval.", desc_de: "7 MCP-Tools stellen deine E-Mails für Claude Desktop bereit. Die KI kann lesen, suchen, verfassen und senden — mit deiner Zustimmung." },
   { title: "Command Palette", title_de: "Befehlspalette", desc: "Press \":\" and type an action by name — new message, sync, unread filter — instead of memorizing shortcuts. Live-filtered as you type.", desc_de: "Drücke \":\" und tippe eine Aktion nach Namen — neue Nachricht, Sync, Ungelesen-Filter — statt Shortcuts auswendig zu lernen. Filtert live beim Tippen." },
 ];
 ---
 
 <Layout
   title="mailctl — Email from your Terminal"
-  description="mailctl — Read, compose, and send email from your terminal. Syncs Apple Mail to SQLite. 6 MCP tools for Claude Desktop."
+  description="mailctl — Read, compose, and send email from your terminal. Syncs Apple Mail to SQLite. 7 MCP tools for Claude Desktop."
   type="software"
   appName="mailctl"
 >
@@ -39,7 +39,7 @@ const features = [
           <span style="font-family: 'JetBrains Mono', monospace; color: var(--color-terminal-green);">mailctl</span>
         </h1>
         <p style="font-size: 1.25rem; font-weight: 600; color: var(--color-terminal-text); margin: 0 0 0.75rem;"><span class="lang-en">Email from your Terminal</span><span class="lang-de">E-Mail aus deinem Terminal</span></p>
-        <p style="color: var(--color-terminal-dim); font-size: 1rem; line-height: 1.65; margin: 0 0 2rem;"><span class="lang-en">Read, compose, and send email. Syncs your inbox to a local SQLite database — Apple Mail on macOS, Thunderbird on Linux (new, currently in testing). 6 MCP tools for AI-powered email workflows.</span><span class="lang-de">E-Mails lesen, verfassen und senden. Synchronisiert deinen Posteingang in eine lokale SQLite-Datenbank — Apple Mail unter macOS, Thunderbird unter Linux (neu, derzeit in der Testphase). 6 MCP-Tools für KI-gestützte E-Mail-Workflows.</span></p>
+        <p style="color: var(--color-terminal-dim); font-size: 1rem; line-height: 1.65; margin: 0 0 2rem;"><span class="lang-en">Read, compose, and send email. Syncs your inbox to a local SQLite database — Apple Mail on macOS, Thunderbird on Linux (new, currently in testing). 7 MCP tools for AI-powered email workflows.</span><span class="lang-de">E-Mails lesen, verfassen und senden. Synchronisiert deinen Posteingang in eine lokale SQLite-Datenbank — Apple Mail unter macOS, Thunderbird unter Linux (neu, derzeit in der Testphase). 7 MCP-Tools für KI-gestützte E-Mail-Workflows.</span></p>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
           <a href="https://github.com/aeon022/mailctl/releases/latest" target="_blank" rel="noopener"
             style="display: inline-flex; align-items: center; padding: 0.75rem 1.25rem; background: var(--color-terminal-green); color: var(--color-terminal-bg); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 700; text-decoration: none; transition: all 0.15s;"

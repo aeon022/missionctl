@@ -31,16 +31,16 @@ const apps = [
     href: '/mailctl',
     description: 'Read inbox, compose and send email — Apple Mail (macOS) or Thunderbird (Linux, beta). AI draft replies with one keystroke.',
     description_de: 'Posteingang lesen, E-Mails verfassen und senden — Apple Mail (macOS) oder Thunderbird (Linux, Beta). KI-Antwortentwürfe mit einem Tastendruck.',
-    mcpCount: 6,
-    features: ['TUI inbox with threading', 'AI draft reply (a-key, Bundle)', 'Full-text search', 'MCP server for AI access'],
-    features_de: ['TUI-Posteingang mit Threading', 'KI-Antwortentwurf (a-Taste, Bundle)', 'Volltextsuche', 'MCP-Server für KI-Zugriff'],
+    mcpCount: 7,
+    features: ['TUI inbox with threading', 'AI draft reply (a-key, Bundle)', 'Full-text search', 'Replies you still owe (macOS)', 'MCP server for AI access'],
+    features_de: ['TUI-Posteingang mit Threading', 'KI-Antwortentwurf (a-Taste, Bundle)', 'Volltextsuche', 'Offene Antworten (macOS)', 'MCP-Server für KI-Zugriff'],
   },
   {
     name: 'calctl',
     href: '/calctl',
     description: 'Browse calendar, create events, find free slots via Apple Calendar. Summarize meetings with Claude.',
     description_de: 'Kalender durchsuchen, Termine erstellen, freie Slots finden über Apple Kalender. Meetings mit Claude zusammenfassen.',
-    mcpCount: 7,
+    mcpCount: 9,
     features: ['TUI week/month view', 'Apple Calendar sync', 'Free slot finder', 'AI meeting summaries (Bundle)'],
     features_de: ['TUI Wochen-/Monatsansicht', 'Apple-Kalender-Sync', 'Freie-Slot-Finder', 'KI-Meeting-Zusammenfassungen (Bundle)'],
   },
@@ -49,7 +49,7 @@ const apps = [
     href: '/taskctl',
     description: 'Manage tasks with Apple Reminders sync, Pomodoro timer, and background daemon.',
     description_de: 'Aufgaben verwalten mit Apple-Erinnerungen-Sync, Pomodoro-Timer und Hintergrund-Daemon.',
-    mcpCount: 7,
+    mcpCount: 9,
     features: ['Apple Reminders sync', 'Built-in Pomodoro timer', 'Batch task operations', 'Background daemon mode'],
     features_de: ['Apple-Erinnerungen-Sync', 'Eingebauter Pomodoro-Timer', 'Stapelverarbeitung von Aufgaben', 'Hintergrund-Daemon-Modus'],
   },
@@ -67,7 +67,7 @@ const apps = [
     href: '/budgetctl',
     description: 'Import bank CSV, categorize transactions, set budget goals. AI categorization & recurring detection with the Bundle.',
     description_de: 'Bank-CSV importieren, Transaktionen kategorisieren, Budgetziele setzen. KI-Kategorisierung & Erkennung wiederkehrender Zahlungen mit dem Bundle.',
-    mcpCount: 11,
+    mcpCount: 12,
     features: ['N26, ING, DKB CSV import', 'AI auto-categorization (Bundle)', 'Budget goals with progress', 'Recurring payment detection (Bundle)'],
     features_de: ['N26-, ING-, DKB-CSV-Import', 'KI-Auto-Kategorisierung (Bundle)', 'Budgetziele mit Fortschritt', 'Erkennung wiederkehrender Zahlungen (Bundle)'],
   },
@@ -119,7 +119,8 @@ const mcpConfig = `{
     "diaryctl":  { "command": "diaryctl",  "args": ["mcp"] },
     "timectl":   { "command": "timectl",   "args": ["mcp"] },
     "habctl":    { "command": "habctl",    "args": ["mcp"] },
-    "postctl":   { "command": "postctl",   "args": ["mcp"] }
+    "postctl":   { "command": "postctl",   "args": ["mcp"] },
+    "missionctl": { "command": "missionctl", "args": ["mcp"] }
   }
 }`;
 
@@ -157,7 +158,7 @@ const workflows = [
 // Tool grid data
 const toolGroups = [
   {
-    app: 'mailctl', count: 6, color: 'var(--color-terminal-green)',
+    app: 'mailctl', count: 7, color: 'var(--color-terminal-green)',
     tools: [
       { name: 'inbox',      desc: 'List recent inbox messages with sender, subject, preview' },
       { name: 'search_email', desc: 'Search by keyword across subject, sender, body' },
@@ -165,10 +166,11 @@ const toolGroups = [
       { name: 'send_email', desc: 'Send an email (opt-in; saves a draft by default)' },
       { name: 'draft_email', desc: 'Save a composed message to Drafts' },
       { name: 'sync_inbox', desc: 'Sync from your mail client into local cache' },
+      { name: 'awaiting_reply', desc: 'Mails that ask for something and have no answer yet' },
     ],
   },
   {
-    app: 'calctl', count: 7, color: 'var(--color-terminal-blue)',
+    app: 'calctl', count: 9, color: 'var(--color-terminal-blue)',
     tools: [
       { name: 'list_events',     desc: 'List events between two dates' },
       { name: 'today',           desc: "Today's events" },
@@ -177,10 +179,12 @@ const toolGroups = [
       { name: 'create_event',    desc: 'Create a calendar event' },
       { name: 'delete_event',    desc: 'Delete an event by title and date' },
       { name: 'sync',            desc: 'Sync from Apple Calendar into local cache' },
+      { name: 'update_event', desc: 'Change an existing event' },
+      { name: 'delete_events', desc: 'Delete several events at once' },
     ],
   },
   {
-    app: 'taskctl', count: 7, color: '#f59e0b',
+    app: 'taskctl', count: 9, color: '#f59e0b',
     tools: [
       { name: 'today_tasks', desc: 'Tasks due today or overdue' },
       { name: 'week_tasks',  desc: 'Tasks due this week' },
@@ -189,6 +193,8 @@ const toolGroups = [
       { name: 'create_task', desc: 'Create task with title, list, due date, notes' },
       { name: 'complete_task', desc: 'Mark a task completed' },
       { name: 'delete_task', desc: 'Delete a task' },
+      { name: 'delete_tasks', desc: 'Delete several tasks at once' },
+      { name: 'find_duplicates', desc: 'Open tasks that appear more than once' },
     ],
   },
   {
@@ -205,7 +211,7 @@ const toolGroups = [
     ],
   },
   {
-    app: 'budgetctl', count: 11, color: '#10b981',
+    app: 'budgetctl', count: 12, color: '#10b981',
     tools: [
       { name: 'list_transactions', desc: 'List transactions, filter by month/category/query' },
       { name: 'add_transaction',   desc: 'Add a manual income or expense entry' },
@@ -218,6 +224,7 @@ const toolGroups = [
       { name: 'set_budget_goal',   desc: 'Set a monthly spending limit for a category' },
       { name: 'delete_budget_goal', desc: 'Remove a goal' },
       { name: 'detect_recurring_payments', desc: 'Detect subscriptions and recurring charges' },
+      { name: 'balances', desc: 'Account balances' },
     ],
   },
   {
@@ -268,14 +275,21 @@ const toolGroups = [
       { name: 'get_campaign',   desc: 'Get all posts in a campaign with full content' },
     ],
   },
+  {
+    app: 'missionctl', count: 2, color: '#00d97e',
+    tools: [
+      { name: 'briefing',     desc: 'Today across all apps: deadlines, events, tasks, mail, habits' },
+      { name: 'mail_to_task', desc: 'Mail to reply task, with a calendar check (preview by default)' },
+    ],
+  },
 ];
 
 const faqs = [
   {
     q_en: 'What is missionctl?',
     q_de: 'Was ist missionctl?',
-    a_en: 'missionctl is a suite of 9 local-first terminal apps — mail, calendar, tasks, notes, budget, diary, time tracking, habits, and social posting — that expose 67 MCP tools so an AI assistant can act on your behalf directly from your own machine. All data stays local; there is no missionctl cloud service, and every app is free to download and use.',
-    a_de: 'missionctl ist eine Suite aus 9 local-first Terminal-Apps — Mail, Kalender, Aufgaben, Notizen, Budget, Tagebuch, Zeiterfassung, Habits und Social-Posting — die 67 MCP-Tools bereitstellen, damit ein KI-Assistent direkt von deinem eigenen Rechner aus in deinem Namen handeln kann. Alle Daten bleiben lokal, es gibt keinen missionctl-Cloud-Dienst, und jede App ist kostenlos herunterladbar und nutzbar.',
+    a_en: 'missionctl is a suite of 9 local-first terminal apps — mail, calendar, tasks, notes, budget, diary, time tracking, habits, and social posting — that expose 75 MCP tools so an AI assistant can act on your behalf directly from your own machine. All data stays local; there is no missionctl cloud service, and every app is free to download and use.',
+    a_de: 'missionctl ist eine Suite aus 9 local-first Terminal-Apps — Mail, Kalender, Aufgaben, Notizen, Budget, Tagebuch, Zeiterfassung, Habits und Social-Posting — die 75 MCP-Tools bereitstellen, damit ein KI-Assistent direkt von deinem eigenen Rechner aus in deinem Namen handeln kann. Alle Daten bleiben lokal, es gibt keinen missionctl-Cloud-Dienst, und jede App ist kostenlos herunterladbar und nutzbar.',
   },
   {
     q_en: 'What is MCP (Model Context Protocol)?',
@@ -340,7 +354,7 @@ const faqLd = {
 
 <Layout
   title="missionctl — Give your AI hands"
-  description="67 MCP tools, 9 local-first terminal apps. Email, calendar, tasks, notes, budget, habits, time, diary, and social posts. No subscriptions."
+  description="75 MCP tools, 9 local-first terminal apps. Email, calendar, tasks, notes, budget, habits, time, diary, and social posts. No subscriptions."
 >
   <!-- ======= HERO ======= -->
   <section style="position: relative; min-height: calc(100vh - 92px); display: flex; flex-direction: column; justify-content: center; padding: 10rem 1.5rem 6rem; max-width: 1200px; margin: 0 auto;" id="hero-section">
@@ -354,16 +368,16 @@ const faqLd = {
       <!-- Left: Text -->
       <div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--color-terminal-green); margin-bottom: 1rem; letter-spacing: 0.1em; text-transform: uppercase;">
-          <span class="lang-en">67 MCP tools &middot; 9 terminal apps &middot; macOS + Linux</span><span class="lang-de">67 MCP-Tools &middot; 9 Terminal-Apps &middot; macOS + Linux</span>
+          <span class="lang-en">75 MCP tools &middot; 9 terminal apps &middot; macOS + Linux</span><span class="lang-de">75 MCP-Tools &middot; 9 Terminal-Apps &middot; macOS + Linux</span>
         </div>
         <h1 style="font-size: clamp(2.5rem, 5vw, 3.75rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; color: var(--color-terminal-text); margin: 0 0 1.25rem;">
           <span class="lang-en">Give your AI<br><span style="color: var(--color-terminal-green); text-shadow: 0 0 40px rgba(var(--color-terminal-green-rgb),0.3);">hands.</span></span>
           <span class="lang-de">Gib deiner KI<br><span style="color: var(--color-terminal-green); text-shadow: 0 0 40px rgba(var(--color-terminal-green-rgb),0.3);">Hände.</span></span>
         </h1>
         <p style="font-size: 1.125rem; color: var(--color-terminal-dim); line-height: 1.65; margin: 0 0 2rem; max-width: 480px;">
-          <span class="lang-en">67 MCP tools across 9 terminal apps. Local-first. No subscriptions.
+          <span class="lang-en">75 MCP tools across 9 terminal apps. Local-first. No subscriptions.
           Your AI can now read email, manage your calendar, handle tasks, write notes, track spending, log time, track habits, keep a diary, and schedule posts.</span>
-          <span class="lang-de">67 MCP-Tools über 9 Terminal-Apps. Local-first. Keine Abos.
+          <span class="lang-de">75 MCP-Tools über 9 Terminal-Apps. Local-first. Keine Abos.
           Deine KI kann jetzt E-Mails lesen, deinen Kalender verwalten, Aufgaben erledigen, Notizen schreiben, Ausgaben verfolgen, Zeit erfassen, Gewohnheiten tracken, Tagebuch führen und Posts planen.</span>
         </p>
         <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
@@ -440,8 +454,8 @@ const faqLd = {
         <div class="how-step-num">02</div>
         <h3 class="how-title" style="color:var(--color-terminal-green);"><span class="lang-en">Claude calls MCP tools</span><span class="lang-de">Claude ruft MCP-Tools auf</span></h3>
         <p class="how-desc">
-          <span class="lang-en">67 tools across 9 apps,<br>running locally on your machine</span>
-          <span class="lang-de">67 Tools über 9 Apps,<br>laufen lokal auf deinem Rechner</span>
+          <span class="lang-en">75 tools across 9 apps,<br>running locally on your machine</span>
+          <span class="lang-de">75 Tools über 9 Apps,<br>laufen lokal auf deinem Rechner</span>
         </p>
       </div>
 
@@ -494,6 +508,20 @@ const faqLd = {
   </section>
 
   <!-- ======= APPS GRID ======= -->
+  <!-- ======= ACROSS THE SUITE ======= -->
+  <section id="workflows" style="padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--color-terminal-text); margin: 0 0 0.75rem; letter-spacing: -0.02em;"><span class="lang-en">The apps work together</span><span class="lang-de">Die Apps arbeiten zusammen</span></h2>
+      <p style="color: var(--color-terminal-dim); font-size: 1rem; max-width: 560px; margin: 0 auto;"><span class="lang-en">New commands that connect mail, calendar and tasks. They run locally, with or without an AI. macOS only.</span><span class="lang-de">Neue Befehle, die Mail, Kalender und Aufgaben verbinden. Sie laufen lokal, mit oder ohne KI. Nur macOS.</span></p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1rem;">
+      <div style="background: var(--color-terminal-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: 1.25rem;"><h3 style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--color-terminal-green); margin: 0 0 0.4rem;"><span class="lang-en">Morning briefing</span><span class="lang-de">Morgen-Briefing</span></h3><p style="color: var(--color-terminal-dim); font-size: 0.85rem; line-height: 1.55; margin: 0 0 0.6rem;"><span class="lang-en">Deadlines, events, due tasks, unread mail, replies you owe and open habits on one page. As a banner at 7:00, or as a note in your vault.</span><span class="lang-de">Fristen, Termine, fällige Aufgaben, ungelesene Mails, offene Antworten und Habits auf einer Seite. Als Mitteilung um 7:00 oder als Notiz im Vault.</span></p><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--color-terminal-muted);">missionctl briefing</code></div>
+      <div style="background: var(--color-terminal-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: 1.25rem;"><h3 style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--color-terminal-green); margin: 0 0 0.4rem;"><span class="lang-en">Mail to task</span><span class="lang-de">Aus Mail wird Aufgabe</span></h3><p style="color: var(--color-terminal-dim); font-size: 0.85rem; line-height: 1.55; margin: 0 0 0.6rem;"><span class="lang-en">Turns an inquiry into a reply task, checks the dates it mentions against your calendar and saves a draft. Nothing is sent.</span><span class="lang-de">Macht aus einer Anfrage eine Antwort-Aufgabe, prüft die genannten Termine im Kalender und speichert einen Entwurf. Gesendet wird nichts.</span></p><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--color-terminal-muted);">missionctl mailtask</code></div>
+      <div style="background: var(--color-terminal-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: 1.25rem;"><h3 style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--color-terminal-green); margin: 0 0 0.4rem;"><span class="lang-en">Hold the date</span><span class="lang-de">Termin vormerken</span></h3><p style="color: var(--color-terminal-dim); font-size: 0.85rem; line-height: 1.55; margin: 0 0 0.6rem;"><span class="lang-en">Enters a provisional all-day event for each free date, so the same evening is not promised twice.</span><span class="lang-de">Trägt für jeden freien Termin eine vorläufige Reservierung ein, damit derselbe Abend nicht zweimal vergeben wird.</span></p><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--color-terminal-muted);">missionctl mailtask --hold</code></div>
+      <div style="background: var(--color-terminal-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: 1.25rem;"><h3 style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--color-terminal-green); margin: 0 0 0.4rem;"><span class="lang-en">Who is still waiting</span><span class="lang-de">Wer wartet noch</span></h3><p style="color: var(--color-terminal-dim); font-size: 0.85rem; line-height: 1.55; margin: 0 0 0.6rem;"><span class="lang-en">Lists mail that asks for something and never got an answer. Mute senders you do not care about.</span><span class="lang-de">Zeigt Mails, die etwas wollen und nie eine Antwort bekamen. Absender, die nicht zählen, blendest du aus.</span></p><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--color-terminal-muted);">mailctl pending</code></div>
+    </div>
+  </section>
+
   <section id="apps" style="padding: 5rem 1.5rem; background: var(--color-terminal-surface); border-top: 1px solid var(--color-terminal-border); border-bottom: 1px solid var(--color-terminal-border);">
     <div style="max-width: 1200px; margin: 0 auto;">
       <div style="text-align: center; margin-bottom: 3rem;">
@@ -525,7 +553,7 @@ const faqLd = {
   <section style="padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto;">
     <div style="text-align: center; margin-bottom: 3rem;">
       <h2 style="font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--color-terminal-text); margin: 0 0 0.75rem; letter-spacing: -0.02em;">
-        <span class="lang-en">67 tools. One config.</span><span class="lang-de">67 Tools. Eine Config.</span>
+        <span class="lang-en">75 tools. One config.</span><span class="lang-de">75 Tools. Eine Config.</span>
       </h2>
       <p style="color: var(--color-terminal-dim); font-size: 1rem; max-width: 500px; margin: 0 auto;">
         <span class="lang-en">Hover any chip to see what it does. Every tool is callable from Claude Desktop.</span><span class="lang-de">Fahre über einen Chip, um zu sehen, was er tut. Jedes Tool ist aus Claude Desktop aufrufbar.</span>
@@ -571,7 +599,7 @@ const faqLd = {
 
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem;" class="mcp-stats-grid">
         {[
-          { n: '67', label_en: 'MCP tools total', label_de: 'MCP-Tools gesamt' },
+          { n: '75', label_en: 'MCP tools total', label_de: 'MCP-Tools gesamt' },
           { n: '9', label_en: 'local-first apps', label_de: 'local-first Apps' },
           { n: '0', label_en: 'cloud dependencies', label_de: 'Cloud-Abhängigkeiten' },
         ].map(stat => (

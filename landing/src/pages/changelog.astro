@@ -15,6 +15,36 @@ type Group = {
 
 const groups: Group[] = [
   {
+    date: '2026-12-07',
+    entries: [
+      {
+        tool: 'missionctl', color: '#00d97e',
+        en: "<code>missionctl briefing</code>: deadlines, events, tasks, mail and habits on one page, optionally daily as a banner or note. <code>missionctl mailtask</code>: turn an inquiry into a reply task with a calendar check, draft and provisional event. New MCP server with <code>briefing</code> and <code>mail_to_task</code>.",
+        de: "<code>missionctl briefing</code>: Fristen, Termine, Aufgaben, Mail und Habits auf einer Seite, auf Wunsch täglich als Mitteilung oder Notiz. <code>missionctl mailtask</code>: aus einer Anfrage eine Antwort-Aufgabe machen, mit Kalendercheck, Entwurf und vorläufiger Reservierung. Neuer MCP-Server mit <code>briefing</code> und <code>mail_to_task</code>.",
+      },
+      {
+        tool: 'mailctl', color: '#00d97e',
+        en: "<code>mailctl pending</code> lists mail that is still waiting for your reply, with an ignore list. Also as MCP tool <code>awaiting_reply</code> (macOS).",
+        de: "<code>mailctl pending</code> zeigt Mails, die noch auf deine Antwort warten, mit Ignorierliste. Auch als MCP-Tool <code>awaiting_reply</code> (macOS).",
+      },
+      {
+        tool: 'calctl', color: '#22d3ee',
+        en: "Deleting events takes about a second instead of minutes, duplicate events show once, and <code>delete_events</code> removes several at once.",
+        de: "Termine löschen dauert etwa eine Sekunde statt Minuten, doppelte Termine erscheinen nur einmal, und <code>delete_events</code> entfernt mehrere auf einmal.",
+      },
+      {
+        tool: 'taskctl', color: '#f59e0b',
+        en: "New <code>find_duplicates</code> and <code>delete_tasks</code>; <code>list_tasks</code> filters by overdue and due date. Deleting a task no longer hides a second one with the same title.",
+        de: "Neu: <code>find_duplicates</code> und <code>delete_tasks</code>; <code>list_tasks</code> filtert nach überfällig und Datum. Das Löschen einer Aufgabe blendet keine zweite mit gleichem Titel mehr aus.",
+      },
+      {
+        tool: 'notectl', color: '#a78bfa',
+        en: "Passwords and tokens in notes are blanked before they reach an AI over MCP.",
+        de: "Passwörter und Tokens in Notizen werden geschwärzt, bevor sie per MCP bei einer KI landen.",
+      },
+    ],
+  },
+  {
     date: '2026-10-18',
     entries: [
       {

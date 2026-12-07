@@ -11,7 +11,8 @@ const mcpConfig = `{
     "diaryctl":  { "command": "diaryctl",  "args": ["mcp"] },
     "timectl":   { "command": "timectl",   "args": ["mcp"] },
     "habctl":    { "command": "habctl",    "args": ["mcp"] },
-    "postctl":   { "command": "postctl",   "args": ["mcp"] }
+    "postctl":   { "command": "postctl",   "args": ["mcp"] },
+    "missionctl": { "command": "missionctl", "args": ["mcp"] }
   }
 }`;
 
@@ -33,6 +34,7 @@ const navSections = [
     title_en: 'Tools',
     title_de: 'Tools',
     links: [
+      { href: '#missionctl', label_en: 'missionctl', label_de: 'missionctl' },
       { href: '#mailctl', label_en: 'mailctl', label_de: 'mailctl' },
       { href: '#calctl', label_en: 'calctl', label_de: 'calctl' },
       { href: '#taskctl', label_en: 'taskctl', label_de: 'taskctl' },
@@ -57,7 +59,7 @@ const navSections = [
 
 <Layout
   title="Documentation — missionctl"
-  description="Documentation for all 9 missionctl tools: installation, CLI reference, TUI keybindings, and the full 66-tool MCP reference."
+  description="Documentation for all 9 missionctl tools: installation, CLI reference, TUI keybindings, and the full 75-tool MCP reference."
 >
   <!-- Mobile sidebar nav -->
   <details class="docs-mobile-nav">
@@ -92,8 +94,8 @@ const navSections = [
     <div class="docs-main">
       <h1><span class="lang-en">missionctl Documentation</span><span class="lang-de">missionctl-Dokumentation</span></h1>
       <p style="color:var(--color-terminal-dim); margin-bottom:2rem;">
-        <span class="lang-en">67 MCP tools across 9 terminal apps. Local-first, no cloud, no subscriptions.</span>
-        <span class="lang-de">67 MCP-Tools über 9 Terminal-Apps. Local-first, keine Cloud, keine Abos.</span>
+        <span class="lang-en">75 MCP tools across 9 terminal apps. Local-first, no cloud, no subscriptions.</span>
+        <span class="lang-de">75 MCP-Tools über 9 Terminal-Apps. Local-first, keine Cloud, keine Abos.</span>
       </p>
 
       <!-- ── GETTING STARTED ───────────────── -->
@@ -132,7 +134,7 @@ notectl sync      # Obsidian, Apple Notes, or Joplin → local index`}</code></p
         <code>~/Library/Application Support/Claude/claude_desktop_config.json</code>:</span>
       </p>
       <pre><code set:text={mcpConfig}></code></pre>
-      <p><span class="lang-en">Restart Claude Desktop. All 67 MCP tools appear automatically in every conversation.</span><span class="lang-de">Starte Claude Desktop neu. Alle 67 MCP-Tools erscheinen automatisch in jeder Unterhaltung.</span></p>
+      <p><span class="lang-en">Restart Claude Desktop. All 75 MCP tools appear automatically in every conversation.</span><span class="lang-de">Starte Claude Desktop neu. Alle 75 MCP-Tools erscheinen automatisch in jeder Unterhaltung.</span></p>
 
       <!-- ── SYNC ACROSS DEVICES ────────────── -->
       <h3 id="themes"><span class="lang-en">Colour themes</span><span class="lang-de">Farbschemata</span></h3>
@@ -433,13 +435,53 @@ taskctl       # opens the task list`}</code></pre>
         <li><span class="lang-en">Browse more multi-tool prompt ideas in <a href="#ai-workflows" style="color:var(--color-terminal-green);">AI Workflows</a> below.</span><span class="lang-de">Weitere Multi-Tool-Prompt-Ideen findest du unten in <a href="#ai-workflows" style="color:var(--color-terminal-green);">KI-Workflows</a>.</span></li>
       </ul>
 
+      <!-- ── MISSIONCTL ────────────────────── -->
+      <h2 id="missionctl">missionctl</h2>
+      <p><span class="lang-en">The command that ties the apps together: a live dashboard, plus commands that read from several apps at once. It only calls the apps you have installed.</span><span class="lang-de">Der Befehl, der die Apps verbindet: ein Live-Dashboard und Befehle, die mehrere Apps gleichzeitig nutzen. Er ruft nur die Apps auf, die installiert sind.</span></p>
+
+      <h3><span class="lang-en">Install</span><span class="lang-de">Installation</span></h3>
+      <pre><code>{`brew install aeon022/tap/missionctl`}</code></pre>
+
+      <h3><span class="lang-en">CLI commands</span><span class="lang-de">CLI-Befehle</span></h3>
+      <pre><code>{`missionctl              # dashboard
+missionctl init         # set everything up
+missionctl doctor       # check installs, MCP registration, databases
+missionctl status       # plain-text status
+missionctl briefing     # today across all apps
+missionctl mailtask …   # mail to reply task (macOS)
+missionctl notify       # macOS banners for events, habits, tasks
+missionctl mcp          # start MCP server`}</code></pre>
+
+      <h3><span class="lang-en">Morning briefing</span><span class="lang-de">Morgen-Briefing</span></h3>
+      <p><span class="lang-en">Deadlines in the next 14 days, today's events, due tasks, unread mail, mail waiting for your reply and open habits. A deadline is an open task whose title mentions a deadline (Frist, Deadline, Abgabe, einreichen); a date written after “Frist” or “Deadline” wins over the task's due date.</span><span class="lang-de">Fristen der nächsten 14 Tage, heutige Termine, fällige Aufgaben, ungelesene Mails, Mails, die auf deine Antwort warten, und offene Habits. Als Frist zählt eine offene Aufgabe, deren Titel eine nennt (Frist, Deadline, Abgabe, einreichen); ein Datum nach „Frist“ oder „Deadline“ gilt vor dem Fälligkeitsdatum.</span></p>
+      <pre><code>{`missionctl briefing
+missionctl briefing --notify                        # banner with the counts
+missionctl briefing --out ~/vault/Briefing.md       # write a note
+missionctl briefing --install 07:00 --out ~/vault/Briefing.md
+launchctl load ~/Library/LaunchAgents/sh.missionctl.briefing.plist`}</code></pre>
+      <p><span class="lang-en"><code>--out</code> only overwrites files it wrote itself. For the scheduled run, macOS may ask for Full Disk Access for <code>missionctl</code>; without it, “waiting for your reply” shows as not available.</span><span class="lang-de"><code>--out</code> überschreibt nur Dateien, die es selbst geschrieben hat. Für den geplanten Lauf kann macOS Festplattenvollzugriff für <code>missionctl</code> verlangen; ohne ihn steht bei „wartet auf Antwort“ nicht verfügbar.</span></p>
+
+      <h3><span class="lang-en">Mail to task</span><span class="lang-de">Aus Mail wird Aufgabe</span></h3>
+      <p><span class="lang-en">Creates a reply task from a mail, reads the dates it mentions and checks them against your calendar. Start with <code>--dry-run</code>. Date detection and reply texts are German for now.</span><span class="lang-de">Erstellt aus einer Mail eine Antwort-Aufgabe, liest die genannten Termine und prüft sie im Kalender. Beginne mit <code>--dry-run</code>. Datumserkennung und Antworttexte sind derzeit deutsch.</span></p>
+      <pre><code>{`missionctl mailtask "booking request" --dry-run
+missionctl mailtask "Raummiete" --open --cal Events          # all unanswered matches
+missionctl mailtask "Raummiete" --open --cal Events --draft  # plus reply drafts
+missionctl mailtask "Raummiete" --open --cal Events --hold   # plus provisional events`}</code></pre>
+      <p><span class="lang-en"><code>--hold</code> writes to the calendar you name, which others may see. <code>--draft</code> never sends. For your own wording, put a file in <code>~/.config/missionctl/templates/</code>: <code>raummiete.md</code> is used when the subject contains “raummiete”; <code>{'{name}'}</code> and <code>{'{termine}'}</code> are filled in. Drafts never name your other appointments.</span><span class="lang-de"><code>--hold</code> schreibt in den genannten Kalender, den auch andere sehen können. <code>--draft</code> sendet nie. Für eigene Formulierungen lege eine Datei in <code>~/.config/missionctl/templates/</code>: <code>raummiete.md</code> greift, wenn der Betreff „raummiete“ enthält; <code>{'{name}'}</code> und <code>{'{termine}'}</code> werden ersetzt. Entwürfe nennen nie deine anderen Termine.</span></p>
+
+      <h3><span class="lang-en">MCP tools</span><span class="lang-de">MCP-Tools</span></h3>
+      <div>
+        <span class="docs-tool-tag">briefing</span>
+        <span class="docs-tool-tag">mail_to_task</span>
+      </div>
+
       <!-- ── MAILCTL ───────────────────────── -->
       <h2 id="mailctl">mailctl</h2>
       <p>
-        <span class="lang-en">Terminal email client with TUI inbox, full-text search, compose, and 6 MCP tools.
+        <span class="lang-en">Terminal email client with TUI inbox, full-text search, compose, and 7 MCP tools.
         Syncs your inbox into a local SQLite database — all reads happen locally. Apple Mail on macOS,
         Thunderbird on Linux (new, currently in testing — see below).</span>
-        <span class="lang-de">Terminal-E-Mail-Client mit TUI-Posteingang, Volltextsuche, Verfassen und 6 MCP-Tools.
+        <span class="lang-de">Terminal-E-Mail-Client mit TUI-Posteingang, Volltextsuche, Verfassen und 7 MCP-Tools.
         Synchronisiert deinen Posteingang in eine lokale SQLite-Datenbank — alle Lesevorgänge passieren lokal.
         Apple Mail unter macOS, Thunderbird unter Linux (neu, derzeit in der Testphase — siehe unten).</span>
       </p>
@@ -481,6 +523,9 @@ mailctl send --to bob@x.com      # compose & send
 mailctl draft --subject "Hello"  # save to Drafts
 mailctl thread --subject "Re:"   # view thread
 mailctl accounts                 # list accounts
+mailctl pending                  # mail waiting for your reply (macOS)
+mailctl pending --days 3 --within 60
+mailctl pending ignore @news.example.com   # mute a sender or subject
 mailctl license activate <key>   # activate missionctl Bundle
 mailctl license status           # check license status
 mailctl mcp                      # start MCP server`}</code></pre>
@@ -518,6 +563,7 @@ mailctl mcp                      # start MCP server`}</code></pre>
         <span class="docs-tool-tag">send_email</span>
         <span class="docs-tool-tag">draft_email</span>
         <span class="docs-tool-tag">sync_inbox</span>
+        <span class="docs-tool-tag">awaiting_reply</span>
       </div>
 
       <!-- ── CALCTL ────────────────────────── -->
@@ -580,6 +626,8 @@ calctl mcp                          # start MCP server`}</code></pre>
         <span class="docs-tool-tag">find_free_slots</span>
         <span class="docs-tool-tag">create_event</span>
         <span class="docs-tool-tag">delete_event</span>
+        <span class="docs-tool-tag">delete_events</span>
+        <span class="docs-tool-tag">update_event</span>
         <span class="docs-tool-tag">sync</span>
       </div>
 
@@ -647,6 +695,8 @@ taskctl mcp                          # start MCP server`}</code></pre>
         <span class="docs-tool-tag">create_task</span>
         <span class="docs-tool-tag">complete_task</span>
         <span class="docs-tool-tag">delete_task</span>
+        <span class="docs-tool-tag">delete_tasks</span>
+        <span class="docs-tool-tag">find_duplicates</span>
       </div>
 
       <!-- ── NOTECTL ───────────────────────── -->
@@ -840,6 +890,7 @@ budgetctl --profile firma summary`}</code></pre>
         <span class="docs-tool-tag">set_budget_goal</span>
         <span class="docs-tool-tag">delete_budget_goal</span>
         <span class="docs-tool-tag">detect_recurring_payments</span>
+        <span class="docs-tool-tag">balances</span>
       </div>
 
       <!-- ── HABCTL ────────────────────────── -->
@@ -1099,10 +1150,10 @@ q       quit`}</code></pre>
       <!-- ── MCP REFERENCE ─────────────────── -->
       <h2 id="mcp-reference"><span class="lang-en">MCP Reference</span><span class="lang-de">MCP-Referenz</span></h2>
       <p style="margin-bottom: 1rem;">
-        <span class="lang-en"><strong>Safety by default:</strong> an AI agent that reads untrusted text can be tricked, so <code>send_email</code> only saves a draft unless you set <code>MAILCTL_MCP_ALLOW_SEND=1</code> in the MCP server's environment, postctl's publish/schedule tools need <code>POSTCTL_MCP_ALLOW_PUBLISH=1</code>, and every <code>delete_*</code> tool requires <code>confirm=true</code> (the model must ask you first).</span>
-        <span class="lang-de"><strong>Sicher als Standard:</strong> Ein KI-Agent, der fremde Texte liest, lässt sich austricksen. Darum speichert <code>send_email</code> nur einen Entwurf, außer du setzt <code>MAILCTL_MCP_ALLOW_SEND=1</code> in der Umgebung des MCP-Servers; die Veröffentlichen-/Planen-Tools von postctl brauchen <code>POSTCTL_MCP_ALLOW_PUBLISH=1</code>, und jedes <code>delete_*</code>-Tool verlangt <code>confirm=true</code> (das Modell muss dich vorher fragen).</span>
+        <span class="lang-en"><strong>Safety by default:</strong> an AI agent that reads untrusted text can be tricked, so <code>send_email</code> only saves a draft unless you set <code>MAILCTL_MCP_ALLOW_SEND=1</code> in the MCP server's environment, postctl's publish/schedule tools need <code>POSTCTL_MCP_ALLOW_PUBLISH=1</code>, and every <code>delete_*</code> tool requires <code>confirm=true</code> (the model must ask you first). notectl blanks labelled passwords and common token formats in note text before it reaches the model; this is pattern matching, not a guarantee.</span>
+        <span class="lang-de"><strong>Sicher als Standard:</strong> Ein KI-Agent, der fremde Texte liest, lässt sich austricksen. Darum speichert <code>send_email</code> nur einen Entwurf, außer du setzt <code>MAILCTL_MCP_ALLOW_SEND=1</code> in der Umgebung des MCP-Servers; die Veröffentlichen-/Planen-Tools von postctl brauchen <code>POSTCTL_MCP_ALLOW_PUBLISH=1</code>, und jedes <code>delete_*</code>-Tool verlangt <code>confirm=true</code> (das Modell muss dich vorher fragen). notectl schwärzt beschriftete Passwörter und gängige Token-Formate im Notiztext, bevor er das Modell erreicht; das ist Mustererkennung, keine Garantie.</span>
       </p>
-      <p><span class="lang-en">All 67 tools grouped by app. Each tool is callable from Claude Desktop once the config is in place.</span><span class="lang-de">Alle 67 Tools nach App gruppiert. Jedes Tool ist aus Claude Desktop aufrufbar, sobald die Config eingerichtet ist.</span></p>
+      <p><span class="lang-en">All 75 tools grouped by app. Each tool is callable from Claude Desktop once the config is in place.</span><span class="lang-de">Alle 75 Tools nach App gruppiert. Jedes Tool ist aus Claude Desktop aufrufbar, sobald die Config eingerichtet ist.</span></p>
 
       {[
         { app: 'mailctl', color: 'var(--color-terminal-green)', tools: [
@@ -1112,6 +1163,7 @@ q       quit`}</code></pre>
           ['send_email', 'Send an email via Apple Mail (opt-in: MAILCTL_MCP_ALLOW_SEND=1, otherwise saves a draft)'],
           ['draft_email', 'Save a composed message to Apple Mail Drafts'],
           ['sync_inbox', 'Sync from Apple Mail into local cache'],
+          ['awaiting_reply', 'Mail that asks for something and has no answer yet (macOS)'],
         ]},
         { app: 'calctl', color: 'var(--color-terminal-blue)', tools: [
           ['list_events', 'List events between two dates'],
@@ -1120,16 +1172,20 @@ q       quit`}</code></pre>
           ['find_free_slots', 'Find free time within working hours'],
           ['create_event', 'Create a calendar event'],
           ['delete_event', 'Delete an event by title and date'],
+          ['delete_events', 'Delete several events at once (confirm=true)'],
+          ['update_event', 'Change an existing event'],
           ['sync', 'Sync from Apple Calendar into local cache'],
         ]},
         { app: 'taskctl', color: '#f59e0b', tools: [
           ['today_tasks', 'Tasks due today or overdue'],
           ['week_tasks', 'Tasks due this week'],
-          ['list_tasks', 'List tasks, filter by list or status'],
+          ['list_tasks', 'List tasks, filter by list, status, overdue or due date'],
           ['sync', 'Sync from Apple Reminders'],
           ['create_task', 'Create task with title, list, due date, notes'],
           ['complete_task', 'Mark a task completed'],
           ['delete_task', 'Delete a task'],
+          ['delete_tasks', 'Delete several tasks at once (confirm=true)'],
+          ['find_duplicates', 'Open tasks that appear more than once'],
         ]},
         { app: 'notectl', color: '#a78bfa', tools: [
           ['list_notes', 'List notes from cache (filter: folder, source)'],
@@ -1153,6 +1209,7 @@ q       quit`}</code></pre>
           ['set_budget_goal', 'Set a monthly spending limit for a category'],
           ['delete_budget_goal', 'Remove a goal'],
           ['detect_recurring_payments', 'Detect subscriptions and recurring charges'],
+          ['balances', 'Account balances'],
         ]},
         { app: 'diaryctl', color: '#f59e0b', tools: [
           ['get_today_stats', 'Git commits, files changed, suite data (tasks, events, time tracked) for today'],
@@ -1189,6 +1246,10 @@ q       quit`}</code></pre>
           ['schedule_post', "Update a post's scheduled time"],
           ['list_campaigns', 'List campaigns with post counts and status breakdown'],
           ['get_campaign', 'Get all posts in a campaign with full content'],
+        ]},
+        { app: 'missionctl', color: 'var(--color-terminal-green)', tools: [
+          ['briefing', 'Today across all apps: deadlines, events, tasks, mail, habits'],
+          ['mail_to_task', 'Mail to reply task with a calendar check; preview unless dry_run=false'],
         ]},
       ].map(group => (
         <div style="margin-bottom: 2rem;">

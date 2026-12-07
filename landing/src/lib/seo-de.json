@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "missionctl — Gib deiner KI Hände",
-  "description": "9 lokale Terminal-Apps mit 67 MCP-Tools: E-Mail, Kalender, Aufgaben, Notizen, Budget, Zeit, Gewohnheiten, Tagebuch und Social Posts. Lokal, ohne Cloud, ohne Abo."
+  "description": "9 lokale Terminal-Apps mit 75 MCP-Tools: E-Mail, Kalender, Aufgaben, Notizen, Budget, Zeit, Gewohnheiten, Tagebuch und Social Posts. Lokal, ohne Cloud, ohne Abo."
  },
  "/docs/": {
   "title": "missionctl Doku — Installation, CLI und MCP-Referenz",
