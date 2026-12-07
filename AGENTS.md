@@ -24,6 +24,10 @@ reports the site as "updated", that report is wrong — verify step 2
 actually happened (check `git log origin/deploy/landing` or the live
 page) before telling the user it's live.
 
+## Vor jedem Release: Sicherheits-Audit
+
+Kein Tag und kein Publish ohne vorheriges Audit (Ablauf in `RELEASING.md`).
+
 ## Submodule pointers
 
 Pushing inside a tool's own repo (e.g. `mailctl/`) does not update

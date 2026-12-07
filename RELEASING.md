@@ -2,6 +2,15 @@
 
 Jedes Tool released unabhängig über goreleaser + GitHub Actions. Ein Release = ein Git-Tag.
 
+## Zuerst: Sicherheits-Audit (Pflicht)
+
+Vor jedem Tag, nie danach:
+
+1. `govulncheck ./...` in jedem betroffenen Tool.
+2. Git-Historie auf Geheimnisse prüfen.
+3. Den seit dem letzten Release geänderten Code prüfen (eigener Prüfer, nicht der Autor), vor allem MCP-Tools, Löschen, Schreiben und alles, was fremden Text verarbeitet.
+4. Funde beheben, Tests grün. Erst dann taggen.
+
 ## Ein Tool releasen
 
 ```bash
