@@ -12,11 +12,11 @@ No SaaS. No cloud. No subscriptions. Your data stays on your machine.
 
 | Tool | What it does | MCP tools | Data source |
 |------|-------------|-----------|-------------|
-| [mailctl](mailctl/) | Read inbox, compose and send email | 6 | Apple Mail (AppleScript) |
-| [calctl](calctl/) | Browse calendar, create events, find free slots | 7 | Apple Calendar (AppleScript) |
-| [taskctl](taskctl/) | Manage tasks, sync with Apple Reminders | 7 | Apple Reminders (EventKit) |
-| [notectl](notectl/) | Read and write notes, daily notes — Obsidian, Apple Notes, or Joplin | 7 | Obsidian vault, Apple Notes, or Joplin (local Data API) |
-| [budgetctl](budgetctl/) | Track income & expenses, import bank CSVs, goals, subscriptions | 11 | Manual entries + bank CSV |
+| [mailctl](mailctl/) | Read inbox, compose and send email | 7 | Apple Mail (AppleScript) |
+| [calctl](calctl/) | Browse calendar, create events, find free slots | 9 | Apple Calendar (AppleScript) |
+| [taskctl](taskctl/) | Manage tasks, sync with Apple Reminders | 9 | Apple Reminders (EventKit) |
+| [notectl](notectl/) | Read and write notes, daily notes — Obsidian, Apple Notes, or Joplin | 8 | Obsidian vault, Apple Notes, or Joplin (local Data API) |
+| [budgetctl](budgetctl/) | Track income & expenses, import bank CSVs, goals, subscriptions | 12 | Manual entries + bank CSV |
 | [habctl](habctl/) | Track habits, streaks, AI coaching reviews | 12 | Local SQLite |
 | [healthctl](healthctl/) **(preview)** | Medication planner: schedules, dose log, reminders (private data, never in search/activity) | MCP | Local SQLite (0600) |
 | [investctl](investctl/) **(preview)** | Stocks/funds/ETF portfolio tracker, Stooq prices | MCP | Local SQLite |
@@ -29,7 +29,7 @@ No SaaS. No cloud. No subscriptions. Your data stays on your machine.
 
 > **healthctl, investctl, receiptctl, invoicectl and rolodexctl are preview versions.** They build and pass their tests, but have only been exercised with synthetic data and are not yet released: expect rough edges, and check import results (`--dry-run`) before relying on them. healthctl is a planning aid, not a medical device; investctl gives no financial advice and does no tax calculation; receiptctl and invoicectl are bookkeeping aids, not tax advice (invoicectl's rules still need a tax advisor's review).
 
-Plus [missionctl](missionctl/), the umbrella CLI: bare `missionctl` opens a live dashboard TUI (8 cards, one per tool, with quick actions, sync-all, and an in-place agenda view), `missionctl agenda` merges today's calendar events, due tasks, and timer sessions into one timeline, `missionctl status` is the plain-text daily briefing, `missionctl doctor` checks installation/MCP registration/DB sync health, `missionctl init` is the setup wizard.
+Plus [missionctl](missionctl/), the umbrella CLI: bare `missionctl` opens a live dashboard TUI (8 cards, one per tool, with quick actions, sync-all, and an in-place agenda view), `missionctl agenda` merges today's calendar events, due tasks, and timer sessions into one timeline, `missionctl status` is the plain-text daily briefing, `missionctl doctor` checks installation/MCP registration/DB sync health, `missionctl init` is the setup wizard, `missionctl briefing` and `missionctl mailtask` connect mail, calendar and tasks (macOS), and `missionctl mcp` offers both to an AI.
 
 All tools share the same design: a Bubbletea TUI as the default command, a Cobra CLI for scripting, JSON output on every read command, and an MCP server over stdio for AI integration.
 
@@ -72,7 +72,7 @@ budgetctl needs no sync — add entries manually (`budgetctl add` or `n` in the 
 
 ### Wire up Claude Desktop
 
-Add all nine servers to `~/Library/Application Support/Claude/claude_desktop_config.json`:
+Add the servers to `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
 ```json
 {
@@ -85,12 +85,13 @@ Add all nine servers to `~/Library/Application Support/Claude/claude_desktop_con
     "habctl":    { "command": "habctl",    "args": ["mcp"] },
     "timectl":   { "command": "timectl",   "args": ["mcp"] },
     "diaryctl":  { "command": "diaryctl",  "args": ["mcp"] },
-    "postctl":   { "command": "postctl",   "args": ["mcp"] }
+    "postctl":   { "command": "postctl",   "args": ["mcp"] },
+    "missionctl": { "command": "missionctl", "args": ["mcp"] }
   }
 }
 ```
 
-Restart Claude Desktop. All 67 tools appear automatically.
+Restart Claude Desktop. All 75 tools appear automatically.
 
 ---
 
@@ -175,6 +176,8 @@ missionctl                                    Dashboard TUI — cards load in th
                                               x quick action, s sync all, a agenda, / search, ? help
 missionctl agenda                             Today's calendar + tasks + timer, one timeline
 missionctl status                             Plain-text daily briefing across all 8 tools
+missionctl briefing [--notify] [--out FILE] [--install 07:00]   Deadlines, events, tasks, mail, habits
+missionctl mailtask SEARCH [--open] [--cal C] [--draft] [--hold] [--dry-run]   Mail to reply task
 missionctl search QUERY [--per-tool 5] [--json]   Search tasks, events, notes, mail, budget, diary, time, habits at once
 missionctl plan [--lang German] [--show-prompt]   AI day plan from calendar, open tasks and habits (prints only)
 missionctl review [--lang German] [--show-prompt] AI weekly review across time, tasks, habits, budget, diary
@@ -187,9 +190,16 @@ missionctl doctor                             Check install, MCP registration, D
 
 ## MCP Tools Reference
 
-67 tools across all nine apps, available to Claude once all servers are configured.
+75 tools (73 in the nine apps, 2 in `missionctl`), available to Claude once all servers are configured.
 
-### mailctl (6)
+### missionctl (2)
+
+| Tool | Description |
+|------|-------------|
+| `briefing` | Today across all apps |
+| `mail_to_task` | Mail to reply task with calendar check; preview unless `dry_run=false` |
+
+### mailctl (7)
 
 | Tool | Description |
 |------|-------------|
@@ -199,8 +209,9 @@ missionctl doctor                             Check install, MCP registration, D
 | `send_email` | Send an email via Apple Mail — **off by default** (saves a draft unless `MAILCTL_MCP_ALLOW_SEND=1`) |
 | `draft_email` | Save a composed message to Apple Mail Drafts |
 | `sync_inbox` | Sync from Apple Mail into local cache |
+| `awaiting_reply` | Mail that asks for something and has no answer yet (macOS) |
 
-### calctl (7)
+### calctl (9)
 
 | Tool | Description |
 |------|-------------|
@@ -211,8 +222,10 @@ missionctl doctor                             Check install, MCP registration, D
 | `find_free_slots` | Find free time within working hours |
 | `create_event` | Create a calendar event |
 | `delete_event` | Delete an event by title and date |
+| `delete_events` | Delete several events (confirm=true) |
+| `update_event` | Change an existing event |
 
-### taskctl (7)
+### taskctl (9)
 
 | Tool | Description |
 |------|-------------|
@@ -223,6 +236,8 @@ missionctl doctor                             Check install, MCP registration, D
 | `create_task` | Create task with title, list, due date, notes |
 | `complete_task` | Mark a task completed |
 | `delete_task` | Delete a task |
+| `delete_tasks` | Delete several tasks (confirm=true) |
+| `find_duplicates` | Open tasks that appear more than once |
 
 ### notectl (8)
 
@@ -237,7 +252,7 @@ missionctl doctor                             Check install, MCP registration, D
 | `append_daily_note` | Append content under a named section |
 | `delete_note` | Delete a note by title from the configured source — destructive |
 
-### budgetctl (11)
+### budgetctl (12)
 
 | Tool | Description |
 |------|-------------|
@@ -252,6 +267,7 @@ missionctl doctor                             Check install, MCP registration, D
 | `set_budget_goal` | Set a monthly spending limit for a category |
 | `delete_budget_goal` | Remove a goal |
 | `detect_recurring_payments` | Detect subscriptions and recurring charges |
+| `balances` | Account balances |
 
 ### habctl (12)
 
