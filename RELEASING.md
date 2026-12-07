@@ -6,7 +6,7 @@ Jedes Tool released unabhängig über goreleaser + GitHub Actions. Ein Release =
 
 Vor jedem Tag, nie danach:
 
-1. `govulncheck ./...` in jedem betroffenen Tool.
+1. `sh scripts/vulncheck.sh` (govulncheck in allen veröffentlichten Tools); muss mit „ALLES SAUBER“ enden.
 2. Git-Historie auf Geheimnisse prüfen.
 3. Den seit dem letzten Release geänderten Code prüfen (eigener Prüfer, nicht der Autor), vor allem MCP-Tools, Löschen, Schreiben und alles, was fremden Text verarbeitet.
 4. Funde beheben, Tests grün. Erst dann taggen.
