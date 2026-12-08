@@ -1,5 +1,9 @@
 # TODO — bis zum Launch am 1. November 2026
 
+## Stand 8.12.2026
+Der Zeitplan unten (Start 1.11.) ist überholt: postctl v0.5.0 ist seit 7.12. veröffentlicht. Die übrigen offenen
+Punkte stehen in der Aufgabenliste.
+
 Plan und Begründungen: [`docs/LAUNCH-2026-11-01.md`](docs/LAUNCH-2026-11-01.md). **Nichts wird ohne Freigabe veröffentlicht, getaggt oder gepostet.**
 `[C]` = Claude legt an/erledigt (ab 19.10.) · `[N]` = Nutzer (du) · `[N+C]` = gemeinsam
 
@@ -19,7 +23,7 @@ Plan und Begründungen: [`docs/LAUNCH-2026-11-01.md`](docs/LAUNCH-2026-11-01.md)
 
 - [x] `[C]` **calctl: Termine ändern** (gebaut 2026-10-27: `calctl update`, MCP `update_event`, Tests mit Fake-Provider + osacompile; Live-Test gegen echten Kalender offen) (gemeldet 2026-10-27, nach dem utask-Setup-Assistenten). Stand: CLI hat nur `add`, MCP nur `create_event`/`delete_event`, es gibt weder `update` noch `move`; „Brücke“-Claude hat also recht, wenn er sagt, es gehe nicht. Gewollt: Termine verschieben, umbenennen, Ort/Notiz/Kalender ändern, auf Auftrag. Plan: `calctl update <id>` (`--title --start --end --location --notes --calendar`) + MCP `update_event`, mit Prüfung auf Konflikte und Rückgabe des alten und neuen Werts; Apple Calendar per EventKit, Google Calendar per API; Tests gegen Wegwerf-Kalender; Hinweis in `AI_INSTRUCTIONS.md`.
 
-- [ ] `[C]` **mailctl: Volltextsuche im Mailinhalt** (gemeldet 2026-11-09 vom „Brücke“-Claude; Nutzer: „Suche muss für dich machbar sein – Inhalte, nicht nur Betreffe“). Befund: Seit der Umstellung auf die Envelope-Index-Kopie (`96ad83e`) liefert `mailctl search` bei **allen** Treffern `body: ""` (48 von 48 geprüft, EWS- und IMAP-Konten), und die Suche trifft nur Betreff/Absender. Beispiel: „Gibt es eine Anfrage für 13. März 2027?“ war per mailctl nicht beantwortbar; erst 32 Einzelabrufe per AppleScript (`content of message … whose id is N`) brachten die Texte. Gewollt:
+- [~] `[C]` **mailctl: Volltextsuche im Mailinhalt** (gemeldet 2026-11-09 vom „Brücke“-Claude; Nutzer: „Suche muss für dich machbar sein – Inhalte, nicht nur Betreffe“). Befund: Seit der Umstellung auf die Envelope-Index-Kopie (`96ad83e`) liefert `mailctl search` bei **allen** Treffern `body: ""` (48 von 48 geprüft, EWS- und IMAP-Konten), und die Suche trifft nur Betreff/Absender. Beispiel: „Gibt es eine Anfrage für 13. März 2027?“ war per mailctl nicht beantwortbar; erst 32 Einzelabrufe per AppleScript (`content of message … whose id is N`) brachten die Texte. Gewollt: — *8.12.: Suche liefert den Text mit (19 von 20 Treffern); Filter `--since/--until` und `show` nicht geprüft.*
   - `search` durchsucht auch den **Inhalt** (Envelope Index hat keine Bodies → `.emlx`/`.partial.emlx` unter `~/Library/Mail/V10/**/Messages/<id>.*` lesen; fehlt die Datei, z. B. bei EWS ohne lokalen Download, Fallback AppleScript `content of`)
   - `body` im JSON befüllt (oder `--with-body`), plus `mailctl show <id>` für eine einzelne Mail inkl. Text
   - Filter `--since/--until`, `--mailbox`, `--account`; Datumsvarianten finden sich per Body-Suche („13.03.“, „13. März“, „13.3.“)
@@ -68,7 +72,7 @@ Entwürfe: `proposals/{receiptctl,rolodexctl,invoicectl,review,networth}/`. Name
 - [ ] `[C]` Landing-Seite oder Abschnitt „Kleine Werkzeuge“ auf missionctl.sh
 
 ## So 25.10. – Sa 31.10.
-- [ ] `[N+C]` **Testkauf Ende-zu-Ende** (bis 25.10.): Jahresabo mit Family-Code → Schlüssel → `postctl license activate` → nach 24 h Prüfung → Abo kündigen → `revoked` → Lapse-Verhalten (2 Netzwerke publizieren, Rest bleibt geplant)
+- [x] `[N+C]` **Testkauf Ende-zu-Ende** (bis 25.10.): Jahresabo mit Family-Code → Schlüssel → `postctl license activate` → nach 24 h Prüfung → Abo kündigen → `revoked` → Lapse-Verhalten (2 Netzwerke publizieren, Rest bleibt geplant) — *durchgeführt.*
 - [ ] `[C]` Fallstudie Brücke (nur bei Zustimmung), Entwurf
 - [x] `[C]` Beiträge als Entwurf (`docs/launch/`, 2026-10-19): Show HN, Reddit (r/commandline, r/ClaudeAI, r/selfhosted), Blogartikel (MCP-Sicherheit / Tag im Terminal)
 - [x] `[C]` Verzeichnisse, Eintragsentwürfe in `docs/launch/verzeichnisse.md` (PRs erst nach Release): MCP-Listen, awesome-tui, awesome-cli-apps, awesome-go
@@ -77,10 +81,10 @@ Entwürfe: `proposals/{receiptctl,rolodexctl,invoicectl,review,networth}/`. Name
 - [ ] `[N]` Rechtstexte nach Prüfung übernehmen (ich arbeite Änderungen ein)
 - [x] `[N]` Polar-Token erneuert (2026-10-19)
 - [ ] `[N]` Zugangsdaten erneuern: X-Cookies, Pretix-Token, Threads-App-Secret
-- [ ] `[C]` Letzter Check (31.10.): `scripts/release.sh --check postctl v0.5.0`, Live-Test aller Seiten/Checkout-Links, `missionctl update --check`, Plesk-Header/404 prüfen
+- [x] `[C]` Letzter Check (31.10.): `scripts/release.sh --check postctl v0.5.0`, Live-Test aller Seiten/Checkout-Links, `missionctl update --check`, Plesk-Header/404 prüfen — *hinfällig, Release ist draußen.*
 
 ## So 1.11. — Live
-- [ ] `[N+C]` **Release** `scripts/release.sh postctl v0.5.0` (nur nach deinem Okay am Tag)
+- [x] `[N+C]` **Release** `scripts/release.sh postctl v0.5.0` (nur nach deinem Okay am Tag) — *7.12. veröffentlicht, Homebrew-Formel 0.5.0.*
 - [ ] `[C]` Release-Notes: Abo, Besitzstand (Lifetime und Bundle vor 18.10.), Link zu Preisen
 - [ ] `[N+C]` Beiträge freigeben und veröffentlichen (Show HN Di–Do morgens), am selben Tag Fragen beantworten
 - [ ] `[N]` Postctl Scheduler-Dienste auf allen Rechnern auf v0.5.0 aktualisieren (Schlüsseldatei vorhanden!)
