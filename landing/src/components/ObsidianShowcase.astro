@@ -9,19 +9,13 @@ import schemes from '../data/obsidian-schemes.json';
 const first = ['zen', 'zen-haru', 'zen-natsu', 'zen-fuyu'];
 const ordered = [...first.map((id) => schemes.find((s) => s.id === id)!).filter(Boolean), ...schemes.filter((s) => !first.includes(s.id))];
 const files = ['Daily', 'Projects', 'Writing', 'Meetings'];
-const cards = [
-  { en: 'One dashboard', de: 'Ein Dashboard', ten: "Events, tasks, mail, posts, deadlines, timer and habits from the suite in a pane next to your notes. Sections you don't use stay hidden.", tde: 'Termine, Aufgaben, Mails, Posts, Fristen, Timer und Gewohnheiten aus der Suite in einem Bereich neben deinen Notizen. Was du nicht nutzt, bleibt ausgeblendet.' },
-  { en: 'Briefing & debrief', de: 'Briefing & Debrief', ten: "The morning briefing goes into today's daily note, the evening debrief adds what got done. Your own text is never touched.", tde: 'Das Morgen-Briefing landet in der Tagesnotiz, der Abend-Debrief ergänzt, was erledigt wurde. Dein eigener Text bleibt unangetastet.' },
-  { en: 'Focus & writing', de: 'Fokus & Schreiben', ten: 'A writing mode that hides the chrome, a word goal with a deadline, meeting notes from calendar events.', tde: 'Ein Schreibmodus ohne Ablenkung, ein Wortziel mit Frist, Besprechungsnotizen aus Kalenderterminen.' },
-  { en: `${schemes.length * 2} colour schemes`, de: `${schemes.length * 2} Farbschemata`, ten: 'The same palettes as the terminal apps, each in dark and light. One command switches terminal, kitty and Obsidian together.', tde: 'Dieselben Paletten wie die Terminal-Apps, jeweils hell und dunkel. Ein Befehl stellt Terminal, kitty und Obsidian gemeinsam um.' },
-];
 ---
 
 <section id="obsidian" class="obs-section">
   <div class="obs-head">
-    <div class="obs-kicker"><span class="lang-en">New · Obsidian plugin & theme</span><span class="lang-de">Neu · Obsidian-Plugin & Theme</span></div>
+    <div class="obs-kicker"><span class="lang-en">New · Obsidian</span><span class="lang-de">Neu · Obsidian</span></div>
     <h2><span class="lang-en">Your suite, inside your vault</span><span class="lang-de">Deine Suite, mitten im Vault</span></h2>
-    <p><span class="lang-en">The missionctl plugin brings the dashboard into Obsidian, and the theme dresses the vault in the same colours as your terminal. Free and open source. This is the real plugin, shown with made-up demo data.</span><span class="lang-de">Das missionctl-Plugin holt das Dashboard nach Obsidian, das Theme kleidet den Vault in dieselben Farben wie dein Terminal. Kostenlos und Open Source. Das ist das echte Plugin, gezeigt mit erfundenen Demo-Daten.</span></p>
+    <p><span class="lang-en">Dashboard plugin and theme. Free and open source.</span><span class="lang-de">Dashboard-Plugin und Theme. Kostenlos, Open Source.</span></p>
   </div>
 
   <div class="obs-stage">
@@ -49,31 +43,19 @@ const cards = [
     <div class="obs-modes" role="group" aria-label="Mode">
       <button type="button" class="theme-tab" data-obs-mode="dark" aria-pressed="true"><span class="lang-en">Dark</span><span class="lang-de">Dunkel</span></button>
       <button type="button" class="theme-tab" data-obs-mode="light" aria-pressed="false"><span class="lang-en">Light</span><span class="lang-de">Hell</span></button>
+      <span class="obs-name" data-obs-name aria-live="polite">Zen</span>
     </div>
     <div class="obs-schemes" role="group" aria-label="Colour scheme">
       {ordered.map((s, i) => (
-        <button type="button" class="obs-chip" data-obs-scheme={s.id} aria-pressed={i === 0 ? 'true' : 'false'} title={s.label}>
-          <span class="obs-sw" aria-hidden="true">{s.sw.map((c) => <i style={`background:${c}`}></i>)}</span>{s.label}
-        </button>
+        <button type="button" class="obs-dot" data-obs-scheme={s.id} data-label={s.label} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={s.label} title={s.label}
+          style={`background: conic-gradient(${s.sw[1]} 0 25%, ${s.sw[2]} 0 50%, ${s.sw[3]} 0 75%, ${s.sw[0]} 0)`}></button>
       ))}
     </div>
   </div>
 
-  <div class="obs-cards">
-    {cards.map((c) => (
-      <div class="obs-card">
-        <h3><span class="lang-en">{c.en}</span><span class="lang-de">{c.de}</span></h3>
-        <p><span class="lang-en">{c.ten}</span><span class="lang-de">{c.tde}</span></p>
-      </div>
-    ))}
-  </div>
-
   <div class="obs-install">
-    <pre><span class="c"># <span class="lang-en">plugin + theme into every vault (settings stay)</span><span class="lang-de">Plugin + Theme in alle Vaults (Einstellungen bleiben)</span></span>
-<span class="p">$</span> missionctl obsidian install
-<span class="c"># <span class="lang-en">one palette for terminal, kitty and Obsidian — follows the seasons</span><span class="lang-de">eine Palette für Terminal, kitty und Obsidian — folgt den Jahreszeiten</span></span>
-<span class="p">$</span> missionctl theme zen-season</pre>
-    <a class="obs-more" href="/obsidian"><span class="lang-en">Plugin & theme docs →</span><span class="lang-de">Doku zu Plugin & Theme →</span></a>
+    <code><span class="p">$</span> missionctl obsidian install</code>
+    <a class="obs-more" href="/obsidian"><span class="lang-en">Docs →</span><span class="lang-de">Doku →</span></a>
   </div>
 </section>
 
@@ -107,32 +89,30 @@ const cards = [
   .obs-tabbar { background: var(--background-secondary); border-bottom: 1px solid var(--background-modifier-border); padding: 6px 10px 0; }
   .obs-tab { display: inline-block; font-size: 12px; padding: 5px 14px; border-radius: 6px 6px 0 0; background: var(--background-primary); color: var(--text-normal); }
   .obs-view { padding: 14px 18px 22px; font-size: 14px; container-type: inline-size; }
-  @media (max-width: 860px) { .obs-app { grid-template-columns: 1fr; } .obs-ribbon, .obs-side { display: none; } .obs-view { padding: 12px; font-size: 13px; } .obs-view :global(.mc-title) { flex-wrap: wrap; row-gap: 6px; } .obs-view :global(.mc-title > span) { flex-basis: 100%; } }
+  @media (max-width: 860px) { .obs-app { grid-template-columns: 1fr; min-height: 0; } .obs-main { max-height: 560px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); } .obs-ribbon, .obs-side { display: none; } .obs-view { padding: 12px; font-size: 13px; } .obs-view :global(.mc-title) { flex-wrap: wrap; row-gap: 6px; } .obs-view :global(.mc-title > span) { flex-basis: 100%; } }
 
   .obs-controls { max-width: 1040px; margin: 1.25rem auto 0; display: grid; gap: .8rem; justify-items: center; }
   .obs-modes { display: flex; gap: .5rem; }
   .obs-schemes { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
-  .obs-chip { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--font-mono); font-size: .75rem; padding: .3rem .7rem .3rem .4rem; min-height: 30px; border-radius: 999px; border: 1px solid var(--color-terminal-border-strong); background: transparent; color: var(--color-terminal-dim); cursor: pointer; transition: color .15s, border-color .15s, transform .15s; }
-  .obs-chip:hover { color: var(--color-terminal-text); border-color: var(--color-terminal-green); transform: translateY(-1px); }
-  .obs-chip[aria-pressed="true"] { color: var(--color-terminal-text); border-color: var(--color-terminal-green); box-shadow: 0 0 0 1px var(--color-terminal-green) inset; }
-  .obs-sw { display: inline-flex; border-radius: 999px; overflow: hidden; }
-  .obs-sw i { width: 9px; height: 16px; }
-  @media (pointer: coarse) { .obs-chip { min-height: 44px; } }
+  .obs-modes { align-items: center; }
+  .obs-name { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--color-terminal-text); min-width: 11ch; }
+  .obs-schemes { gap: .5rem; max-width: 640px; }
+  .obs-dot { width: 22px; height: 22px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; box-shadow: 0 0 0 1px var(--color-terminal-border-strong); transition: transform .15s, box-shadow .15s; }
+  .obs-dot:hover { transform: scale(1.18); }
+  .obs-dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--color-terminal-bg), 0 0 0 4px var(--color-terminal-green); }
+  .obs-dot:focus-visible { outline: 2px solid var(--color-terminal-green); outline-offset: 3px; }
+  @media (pointer: coarse) { .obs-dot { width: 32px; height: 32px; } }
 
-  .obs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1rem; margin-top: 2.5rem; }
-  .obs-card { background: var(--color-terminal-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: 1.25rem; }
-  .obs-card h3 { font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 700; color: var(--color-terminal-green); margin: 0 0 .4rem; }
-  .obs-card p { color: var(--color-terminal-dim); font-size: .85rem; line-height: 1.55; margin: 0; }
 
   .obs-install { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; margin-top: 2rem; }
-  .obs-install pre { margin: 0; background: var(--color-terminal-code-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: 1rem 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: .8rem; line-height: 1.7; color: var(--color-terminal-text); overflow-x: auto; max-width: 100%; }
-  .obs-install .c { color: var(--color-terminal-muted); } .obs-install .p { color: var(--color-terminal-green); }
+  .obs-install code { background: var(--color-terminal-code-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: .7rem 1.1rem; font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--color-terminal-text); }
+  .obs-install .p { color: var(--color-terminal-green); }
   .obs-more { font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--color-terminal-green); text-decoration: none; }
   .obs-more:hover { text-decoration: underline; }
 
   @media (prefers-reduced-motion: reduce) {
     .obs-win.pre { opacity: 1; transform: none; }
-    .obs-win, .obs-win :global(*), .obs-chip { transition: none !important; }
+    .obs-win, .obs-win :global(*), .obs-dot { transition: none !important; }
   }
 </style>
 
@@ -144,6 +124,7 @@ const cards = [
   if (win) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-obs-scheme]'));
+    const name = document.querySelector<HTMLElement>('[data-obs-name]');
     const modes = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-obs-mode]'));
     let scheme = 'zen', mode = 'dark', picked = false, timer = 0, ticker = 0, seen = false;
     win.classList.add('pre'); // hidden only when JS runs, so the reveal can play
@@ -151,6 +132,7 @@ const cards = [
     const apply = () => {
       win.className = `obs-win obs-mock theme-${mode} mc-${scheme}${seen ? '' : ' pre'}`;
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.obsScheme === scheme)));
+      if (name) name.textContent = chips.find((c) => c.dataset.obsScheme === scheme)?.dataset.label || '';
       modes.forEach((m) => m.setAttribute('aria-pressed', String(m.dataset.obsMode === mode)));
     };
     const stop = () => { picked = true; clearInterval(timer); };
