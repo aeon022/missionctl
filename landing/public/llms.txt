@@ -5,6 +5,7 @@
 ## Start here
 
 - [Homepage](https://missionctl.sh/): product overview, pricing, full 75-tool reference grid.
+- [Obsidian plugin & theme](https://missionctl.sh/obsidian): free, open-source (MIT) Obsidian plugin with the suite's dashboard (tasks, calendar, mail, posts, timer, habits, daily briefing/debrief) and a theme with the suite's colour schemes; install with `missionctl obsidian install`. Desktop only.
 - [Documentation](https://missionctl.sh/docs): installation, CLI commands, TUI keybindings, and the complete MCP tool reference for every app.
 
 ## Apps
