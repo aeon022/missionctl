@@ -1,0 +1,102 @@
+---
+import Layout from '../components/Layout.astro';
+import schemes from '../data/obsidian-schemes.json';
+
+const h2 = 'font-size: 1.2rem; font-weight: 700; color: var(--color-terminal-text); margin: 0 0 1rem;';
+const sec = 'margin-bottom: 2.75rem; scroll-margin-top: 6rem;';
+const pre = 'background: var(--color-terminal-code-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: 1rem 1.25rem; font-family: \'JetBrains Mono\', monospace; font-size: .8rem; line-height: 1.7; color: var(--color-terminal-text); overflow-x: auto;';
+const toc = [
+  ['install', 'Install', 'Installation'], ['dashboard', 'Dashboard', 'Dashboard'], ['daily', 'Briefing & debrief', 'Briefing & Debrief'],
+  ['writing', 'Writing & meetings', 'Schreiben & Besprechungen'], ['ai', 'AI & study tools', 'KI & Studienwerkzeuge'],
+  ['theme', 'Theme & colour schemes', 'Theme & Farbschemata'], ['privacy', 'Privacy & security', 'Datenschutz & Sicherheit'], ['remove', 'Update & remove', 'Aktualisieren & entfernen'],
+];
+---
+
+<Layout
+  title="Obsidian plugin & theme — missionctl"
+  description="The missionctl Obsidian plugin shows your tasks, calendar, mail, posts, timer and habits in your vault; the theme brings the suite's 62 colour schemes. Free, open source, local-first."
+>
+  <article style="max-width: 820px; margin: 0 auto; padding: 6rem 1.5rem 5rem; color: var(--color-terminal-code-text); line-height: 1.75; font-size: .95rem;">
+    <header style="margin-bottom: 2.5rem;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--color-terminal-green); margin-bottom: 1rem; letter-spacing: .1em; text-transform: uppercase;"><span class="lang-en">Docs · Obsidian</span><span class="lang-de">Doku · Obsidian</span></div>
+      <h1 style="font-size: 2rem; font-weight: 900; color: var(--color-terminal-text); margin: 0 0 1rem; letter-spacing: -.02em;"><span class="lang-en">missionctl for Obsidian</span><span class="lang-de">missionctl für Obsidian</span></h1>
+      <p><span class="lang-en">A plugin that puts the suite's dashboard into your vault, and a theme with the same colour schemes as the terminal apps. Both are free and open source (MIT), desktop only, and work with whatever parts of the suite you have installed.</span><span class="lang-de">Ein Plugin, das das Dashboard der Suite in deinen Vault holt, und ein Theme mit denselben Farbschemata wie die Terminal-Apps. Beide sind kostenlos und Open Source (MIT), nur für den Desktop, und funktionieren mit den Teilen der Suite, die du installiert hast.</span></p>
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: .8rem;">
+        <a href="https://github.com/aeon022/missionctl-obsidian-plugin" style="color: var(--color-terminal-green);">plugin ↗</a> ·
+        <a href="https://github.com/aeon022/missionctl-obsidian-theme" style="color: var(--color-terminal-green);">theme ↗</a> ·
+        <a href="/#obsidian" style="color: var(--color-terminal-green);"><span class="lang-en">live preview</span><span class="lang-de">Live-Vorschau</span></a>
+      </p>
+      <nav aria-label="Contents" style="display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; margin-top: 1rem;">
+        {toc.map(([id, en, de]) => <a href={`#${id}`} style="color: var(--color-terminal-dim);"><span class="lang-en">{en}</span><span class="lang-de">{de}</span></a>)}
+      </nav>
+    </header>
+
+    <section id="install" style={sec}>
+      <h2 style={h2}><span class="lang-en">Install</span><span class="lang-de">Installation</span></h2>
+      <p><span class="lang-en">With the suite installed, one command puts the latest plugin and theme into every vault Obsidian knows. Your plugin settings stay, nothing is switched on for you.</span><span class="lang-de">Mit installierter Suite legt ein Befehl das aktuelle Plugin und Theme in jeden Vault, den Obsidian kennt. Deine Plugin-Einstellungen bleiben, eingeschaltet wird nichts.</span></p>
+      <pre style={pre}>missionctl obsidian install                  <span style="color: var(--color-terminal-muted);"># <span class="lang-en">all vaults</span><span class="lang-de">alle Vaults</span></span>
+missionctl obsidian install --vault ~/Notes  <span style="color: var(--color-terminal-muted);"># <span class="lang-en">one vault</span><span class="lang-de">ein Vault</span></span></pre>
+      <p><span class="lang-en">Then enable it under <em>Settings → Community plugins</em> (missionctl) and <em>Settings → Appearance → Themes</em> (missionctl). Run the command again to update.</span><span class="lang-de">Danach unter <em>Einstellungen → Community-Plugins</em> (missionctl) und <em>Einstellungen → Darstellung → Themes</em> (missionctl) einschalten. Zum Aktualisieren den Befehl erneut ausführen.</span></p>
+      <p><span class="lang-en">Without the CLI: add <code>aeon022/missionctl-obsidian-plugin</code> in the BRAT plugin, or copy <code>main.js</code>, <code>manifest.json</code> and <code>styles.css</code> from the <a href="https://github.com/aeon022/missionctl-obsidian-plugin/releases/latest" style="color: var(--color-terminal-green);">latest release</a> to <code>&lt;vault&gt;/.obsidian/plugins/missionctl/</code> (theme: <code>theme.css</code> + <code>manifest.json</code> to <code>.obsidian/themes/missionctl/</code>).</span><span class="lang-de">Ohne CLI: <code>aeon022/missionctl-obsidian-plugin</code> im BRAT-Plugin hinzufügen, oder <code>main.js</code>, <code>manifest.json</code> und <code>styles.css</code> aus dem <a href="https://github.com/aeon022/missionctl-obsidian-plugin/releases/latest" style="color: var(--color-terminal-green);">aktuellen Release</a> nach <code>&lt;vault&gt;/.obsidian/plugins/missionctl/</code> kopieren (Theme: <code>theme.css</code> + <code>manifest.json</code> nach <code>.obsidian/themes/missionctl/</code>).</span></p>
+      <p><span class="lang-en"><strong>Mail on macOS:</strong> reading Apple Mail needs <em>Full Disk Access</em> for Obsidian (System Settings → Privacy & Security). Without it the mail and inquiry sections say “no mail access” and everything else keeps working.</span><span class="lang-de"><strong>Mail unter macOS:</strong> Für Apple Mail braucht Obsidian <em>Festplattenvollzugriff</em> (Systemeinstellungen → Datenschutz & Sicherheit). Ohne ihn zeigen Mail und Anfragen „kein Mail-Zugriff“, alles andere läuft weiter.</span></p>
+    </section>
+
+    <section id="dashboard" style={sec}>
+      <h2 style={h2}>Dashboard</h2>
+      <p><span class="lang-en">Open it from the ribbon or the command <em>missionctl: Open dashboard</em>. Each section appears only if its app is installed:</span><span class="lang-de">Öffnen über die Seitenleiste oder den Befehl <em>missionctl: Dashboard öffnen</em>. Jeder Bereich erscheint nur, wenn seine App installiert ist:</span></p>
+      <ul style="padding-left: 1.2rem; list-style: disc; display: grid; gap: .35rem;">
+        <li><span class="lang-en"><strong>To do</strong> (taskctl): today and overdue, tick off in place, quick add such as “Milk tomorrow” or “Report 12.1.”, a day progress bar.</span><span class="lang-de"><strong>Aufgaben</strong> (taskctl): heute und überfällig, direkt abhaken, Schnelleingabe wie „Milch morgen“ oder „Bericht 12.1.“, Tagesfortschritt.</span></li>
+        <li><span class="lang-en"><strong>Timer</strong> (timectl): ▶ on a task starts the timer; the running one sits on top with a stop button and in the status bar.</span><span class="lang-de"><strong>Timer</strong> (timectl): ▶ bei einer Aufgabe startet den Timer; der laufende steht oben mit Stopp-Knopf und in der Statusleiste.</span></li>
+        <li><span class="lang-en"><strong>Inquiries & deadlines</strong> (missionctl): open requests from mail with the dates they ask for, free or booked in your calendar; one click makes a task and a reply draft. Nothing is sent.</span><span class="lang-de"><strong>Anfragen & Fristen</strong> (missionctl): offene Anfragen aus der Mail mit den gewünschten Terminen, frei oder belegt; ein Klick macht Aufgabe und Antwortentwurf. Gesendet wird nichts.</span></li>
+        <li><span class="lang-en"><strong>Today & tomorrow</strong> (calctl), <strong>mail</strong> with → task (mailctl), <strong>habits</strong> (habctl), <strong>scheduled posts</strong> (postctl), your own <strong>countdowns</strong>.</span><span class="lang-de"><strong>Heute & morgen</strong> (calctl), <strong>Mail</strong> mit → Aufgabe (mailctl), <strong>Gewohnheiten</strong> (habctl), <strong>geplante Posts</strong> (postctl), eigene <strong>Countdowns</strong>.</span></li>
+      </ul>
+      <p><span class="lang-en">The status bar shows the next event and the running timer. Refresh interval, calendar for inquiries, task list, countdowns (<code>2026-12-24 Christmas</code>, one per line) and post profile are in the plugin settings.</span><span class="lang-de">Die Statusleiste zeigt den nächsten Termin und den laufenden Timer. Aktualisierung, Kalender für Anfragen, Aufgabenliste, Countdowns (<code>2026-12-24 Weihnachten</code>, eine pro Zeile) und Post-Profil stehen in den Plugin-Einstellungen.</span></p>
+    </section>
+
+    <section id="daily" style={sec}>
+      <h2 style={h2}><span class="lang-en">Briefing & debrief</span><span class="lang-de">Briefing & Debrief</span></h2>
+      <p><span class="lang-en"><strong>Briefing</strong> creates today's note in your daily folder (<code>Daily/YYYY-MM-DD.md</code>) with events, open tasks as checkboxes, posts and unread mail. If the note already exists — your own, from Daily Notes or Periodic Notes — the briefing goes into a marked block below the frontmatter and is replaced there next time; the rest of the note is never changed.</span><span class="lang-de"><strong>Briefing</strong> legt die heutige Notiz im Tagesordner an (<code>Daily/JJJJ-MM-TT.md</code>) mit Terminen, offenen Aufgaben als Checkboxen, Posts und ungelesenen Mails. Gibt es die Notiz schon – deine eigene, aus Daily Notes oder Periodic Notes – kommt das Briefing in einen markierten Block unter dem Frontmatter und wird dort beim nächsten Mal ersetzt; der Rest der Notiz bleibt unverändert.</span></p>
+      <p><span class="lang-en"><strong>Debrief</strong> adds what you finished, the time you tracked and your habits at the end of the day, again in its own block.</span><span class="lang-de"><strong>Debrief</strong> ergänzt am Abend, was erledigt wurde, die erfasste Zeit und die Gewohnheiten, ebenfalls in einem eigenen Block.</span></p>
+    </section>
+
+    <section id="writing" style={sec}>
+      <h2 style={h2}><span class="lang-en">Writing & meetings</span><span class="lang-de">Schreiben & Besprechungen</span></h2>
+      <ul style="padding-left: 1.2rem; list-style: disc; display: grid; gap: .35rem;">
+        <li><span class="lang-en"><strong>Focus mode</strong> closes the side panels and can switch to its own colour scheme (Washi, Zen and Paper work well).</span><span class="lang-de"><strong>Fokusmodus</strong> schließt die Seitenleisten und kann auf ein eigenes Farbschema wechseln (gut: Washi, Zen, Paper).</span></li>
+        <li><span class="lang-en"><strong>Writing progress</strong>: set a folder, a word goal and a due date; the dashboard shows words today, the total, the daily goal and a 14-day sparkline.</span><span class="lang-de"><strong>Schreibfortschritt</strong>: Ordner, Wortziel und Frist einstellen; das Dashboard zeigt Wörter heute, Summe, Tagesziel und eine 14-Tage-Kurve.</span></li>
+        <li><span class="lang-en"><strong>Meeting notes</strong>: ✎ next to an event creates a note with title, time, place and attendees.</span><span class="lang-de"><strong>Besprechungsnotizen</strong>: ✎ neben einem Termin legt eine Notiz mit Titel, Zeit, Ort und Teilnehmenden an.</span></li>
+        <li><span class="lang-en"><strong>Tasks out</strong> sends a note's open <code>- [ ]</code> items to taskctl after a confirmation; <strong>project log</strong> and <strong>weekly review</strong> collect dated entries and daily notes.</span><span class="lang-de"><strong>Aufgaben raus</strong> schickt die offenen <code>- [ ]</code> einer Notiz nach Bestätigung an taskctl; <strong>Projektlog</strong> und <strong>Wochenrückblick</strong> sammeln datierte Einträge und Tagesnotizen.</span></li>
+      </ul>
+    </section>
+
+    <section id="ai" style={sec}>
+      <h2 style={h2}><span class="lang-en">AI & study tools</span><span class="lang-de">KI & Studienwerkzeuge</span></h2>
+      <p><span class="lang-en">Summarise, rewrite in plain language or turn a note into a mail draft with a local model in <a href="https://ollama.com" style="color: var(--color-terminal-green);">Ollama</a> — nothing leaves your computer. Cloud providers (OpenRouter, Claude, Gemini, OpenAI) are opt-in; for texts that look like interviews or minutes the plugin asks first. For papers: citations from Zotero (Better BibTeX) or CSL-JSON, quotes from PDF selections, formatted references via pandoc, and a source check.</span><span class="lang-de">Zusammenfassen, in Leichte Sprache umschreiben oder eine Notiz als Mail-Entwurf – mit einem lokalen Modell in <a href="https://ollama.com" style="color: var(--color-terminal-green);">Ollama</a>, nichts verlässt deinen Rechner. Cloud-Anbieter (OpenRouter, Claude, Gemini, OpenAI) nur auf Wunsch; bei Texten, die nach Interview oder Protokoll aussehen, fragt das Plugin vorher. Für Arbeiten: Zitate aus Zotero (Better BibTeX) oder CSL-JSON, Zitate aus PDF-Markierungen, Literaturangaben über pandoc und ein Quellencheck.</span></p>
+    </section>
+
+    <section id="theme" style={sec}>
+      <h2 style={h2}><span class="lang-en">Theme & colour schemes</span><span class="lang-de">Theme & Farbschemata</span></h2>
+      <p><span class="lang-en">{schemes.length} palettes, each in dark and light, the same as in the terminal apps. Pick one under <em>Settings → Style Settings → missionctl</em> (needs the Style Settings plugin), or switch terminal, kitty and every vault at once:</span><span class="lang-de">{schemes.length} Paletten, jeweils hell und dunkel, dieselben wie in den Terminal-Apps. Auswählen unter <em>Einstellungen → Style Settings → missionctl</em> (braucht das Plugin Style Settings), oder Terminal, kitty und alle Vaults auf einmal umstellen:</span></p>
+      <pre style={pre}>missionctl theme              <span style="color: var(--color-terminal-muted);"># <span class="lang-en">list schemes</span><span class="lang-de">Schemata auflisten</span></span>
+missionctl theme zen
+missionctl theme zen-season   <span style="color: var(--color-terminal-muted);"># <span class="lang-en">Haru, Natsu, Zen, Fuyu with the seasons</span><span class="lang-de">Haru, Natsu, Zen, Fuyu je nach Jahreszeit</span></span></pre>
+      <div style="display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem;">
+        {schemes.map((s) => (
+          <span style="display: inline-flex; align-items: center; gap: .4rem; font-family: 'JetBrains Mono', monospace; font-size: .72rem; border: 1px solid var(--color-terminal-border); border-radius: 999px; padding: .2rem .6rem .2rem .3rem;">
+            <span style="display: inline-flex; border-radius: 999px; overflow: hidden;">{s.sw.map((c) => <i style={`width: 8px; height: 14px; background: ${c}`}></i>)}</span>{s.label}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <section id="privacy" style={sec}>
+      <h2 style={h2}><span class="lang-en">Privacy & security</span><span class="lang-de">Datenschutz & Sicherheit</span></h2>
+      <p><span class="lang-en">No telemetry, no account. The plugin runs the suite's CLIs on your computer (without a shell), reads their output and only writes when you trigger an action. Network access goes to localhost (Ollama, Zotero) and, only if you choose one, to your cloud AI provider. Text from mails and calendars is escaped before it lands in a note, so a foreign invitation cannot embed images or links there. API keys are stored in the plugin's <code>data.json</code> inside the vault — don't share a vault that contains one. Every release is security-audited before it is published.</span><span class="lang-de">Keine Telemetrie, kein Konto. Das Plugin startet die CLIs der Suite auf deinem Rechner (ohne Shell), liest ihre Ausgabe und schreibt nur, wenn du eine Aktion auslöst. Netzwerk nur zu localhost (Ollama, Zotero) und, falls gewählt, zu deinem Cloud-KI-Anbieter. Text aus Mails und Kalendern wird entschärft, bevor er in einer Notiz landet – eine fremde Einladung kann dort keine Bilder oder Links einbetten. API-Schlüssel liegen in der <code>data.json</code> des Plugins im Vault – einen Vault mit Schlüssel nicht teilen. Jede Version wird vor der Veröffentlichung auf Sicherheit geprüft.</span></p>
+    </section>
+
+    <section id="remove" style={sec}>
+      <h2 style={h2}><span class="lang-en">Update & remove</span><span class="lang-de">Aktualisieren & entfernen</span></h2>
+      <p><span class="lang-en">Update with <code>missionctl obsidian install</code> (or BRAT). If a vault already has a different build of the missionctl plugin, the command skips it; <code>--force</code> replaces it. To remove, turn the plugin off and delete <code>.obsidian/plugins/missionctl</code> and <code>.obsidian/themes/missionctl</code>.</span><span class="lang-de">Aktualisieren mit <code>missionctl obsidian install</code> (oder BRAT). Hat ein Vault schon eine andere Fassung des missionctl-Plugins, wird er übersprungen; <code>--force</code> ersetzt sie. Zum Entfernen das Plugin ausschalten und <code>.obsidian/plugins/missionctl</code> sowie <code>.obsidian/themes/missionctl</code> löschen.</span></p>
+    </section>
+  </article>
+</Layout>

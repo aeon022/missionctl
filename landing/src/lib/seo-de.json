@@ -58,5 +58,9 @@
  "/investctl/": {
   "title": "investctl — Depot-Tracker im Terminal, per MCP",
   "description": "Aktien, Fonds und ETFs verfolgen: Positionen, Transaktionen und Kurse (Stooq) lokal im Terminal — mit MCP-Server für KI."
+ },
+ "/obsidian/": {
+  "title": "Obsidian-Plugin & Theme — missionctl",
+  "description": "Das missionctl-Plugin zeigt Aufgaben, Kalender, Mail, Posts, Timer und Gewohnheiten im Vault; das Theme bringt die 62 Farbschemata der Suite. Kostenlos, Open Source, lokal."
  }
 }

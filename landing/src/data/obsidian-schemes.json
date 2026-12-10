@@ -1,0 +1,312 @@
+[
+ {
+  "id": "abyss",
+  "label": "Abyss",
+  "sw": [
+   "#02141c",
+   "#2ee6c8",
+   "#6fe39a",
+   "#f2d57a"
+  ]
+ },
+ {
+  "id": "ai",
+  "label": "Ai",
+  "sw": [
+   "#111a2b",
+   "#82aee0",
+   "#86bda6",
+   "#d6b466"
+  ]
+ },
+ {
+  "id": "amber",
+  "label": "Amber",
+  "sw": [
+   "#0c0b08",
+   "#d99a1a",
+   "#8cc46a",
+   "#e0a100"
+  ]
+ },
+ {
+  "id": "ayu",
+  "label": "Ayu",
+  "sw": [
+   "#0b0e14",
+   "#59c2ff",
+   "#aad94c",
+   "#ffb454"
+  ]
+ },
+ {
+  "id": "blueprint",
+  "label": "Blueprint",
+  "sw": [
+   "#0d2b4e",
+   "#7fd4ff",
+   "#9fe6b0",
+   "#ffe08a"
+  ]
+ },
+ {
+  "id": "catppuccin",
+  "label": "Catppuccin",
+  "sw": [
+   "#1e1e2e",
+   "#89b4fa",
+   "#a6e3a1",
+   "#f9e2af"
+  ]
+ },
+ {
+  "id": "dracula",
+  "label": "Dracula",
+  "sw": [
+   "#282a36",
+   "#8be9fd",
+   "#50fa7b",
+   "#ffb86c"
+  ]
+ },
+ {
+  "id": "everforest",
+  "label": "Everforest",
+  "sw": [
+   "#2d353b",
+   "#7fbbb3",
+   "#a7c080",
+   "#dbbc7f"
+  ]
+ },
+ {
+  "id": "github",
+  "label": "GitHub",
+  "sw": [
+   "#0d1117",
+   "#58a6ff",
+   "#3fb950",
+   "#d29922"
+  ]
+ },
+ {
+  "id": "gruvbox",
+  "label": "Gruvbox",
+  "sw": [
+   "#282828",
+   "#83a598",
+   "#b8bb26",
+   "#fabd2f"
+  ]
+ },
+ {
+  "id": "hologram",
+  "label": "Hologram",
+  "sw": [
+   "#041015",
+   "#3fe0d0",
+   "#7ee8a0",
+   "#f2d675"
+  ]
+ },
+ {
+  "id": "kanagawa",
+  "label": "Kanagawa",
+  "sw": [
+   "#1f1f28",
+   "#7e9cd8",
+   "#98bb6c",
+   "#e6c384"
+  ]
+ },
+ {
+  "id": "matcha",
+  "label": "Matcha",
+  "sw": [
+   "#1a1f19",
+   "#9fbd7c",
+   "#86b89a",
+   "#cdb264"
+  ]
+ },
+ {
+  "id": "neon",
+  "label": "Neon",
+  "sw": [
+   "#07070d",
+   "#00e5ff",
+   "#39ff9e",
+   "#ffd84a"
+  ]
+ },
+ {
+  "id": "nord",
+  "label": "Nord",
+  "sw": [
+   "#2e3440",
+   "#81a1c1",
+   "#a3be8c",
+   "#ebcb8b"
+  ]
+ },
+ {
+  "id": "one-dark",
+  "label": "One Dark",
+  "sw": [
+   "#282c34",
+   "#61afef",
+   "#98c379",
+   "#e5c07b"
+  ]
+ },
+ {
+  "id": "paper",
+  "label": "Paper",
+  "sw": [
+   "#0a0a0a",
+   "#e8e8e8",
+   "#6fcf8a",
+   "#d8c070"
+  ]
+ },
+ {
+  "id": "phosphor",
+  "label": "Phosphor",
+  "sw": [
+   "#040b06",
+   "#39ff6a",
+   "#39ff6a",
+   "#d9f75c"
+  ]
+ },
+ {
+  "id": "redshift",
+  "label": "Redshift",
+  "sw": [
+   "#120a08",
+   "#ff8a4c",
+   "#c9a05a",
+   "#e8a33d"
+  ]
+ },
+ {
+  "id": "rose-pine",
+  "label": "Rosé Pine",
+  "sw": [
+   "#191724",
+   "#9ccfd8",
+   "#95b1ac",
+   "#f6c177"
+  ]
+ },
+ {
+  "id": "sakura",
+  "label": "Sakura",
+  "sw": [
+   "#201a1e",
+   "#e2a0b4",
+   "#97b093",
+   "#cfae6c"
+  ]
+ },
+ {
+  "id": "signal",
+  "label": "Signal",
+  "sw": [
+   "#26292c",
+   "#ffc919",
+   "#8fd47c",
+   "#ff9a3d"
+  ]
+ },
+ {
+  "id": "solarized",
+  "label": "Solarized",
+  "sw": [
+   "#002b36",
+   "#3294da",
+   "#859900",
+   "#b58900"
+  ]
+ },
+ {
+  "id": "space",
+  "label": "Space",
+  "sw": [
+   "#080e18",
+   "#6a9ed4",
+   "#46c8a8",
+   "#d9b45a"
+  ]
+ },
+ {
+  "id": "synthwave",
+  "label": "Synthwave",
+  "sw": [
+   "#1a1030",
+   "#36d6f5",
+   "#72f1b8",
+   "#fede5d"
+  ]
+ },
+ {
+  "id": "tokyo-night",
+  "label": "Tokyo Night",
+  "sw": [
+   "#1a1b26",
+   "#7aa2f7",
+   "#9ece6a",
+   "#e0af68"
+  ]
+ },
+ {
+  "id": "washi",
+  "label": "Washi",
+  "sw": [
+   "#1c1b19",
+   "#8fa9c9",
+   "#97ab7f",
+   "#c9a85c"
+  ]
+ },
+ {
+  "id": "zen",
+  "label": "Zen",
+  "sw": [
+   "#1b1814",
+   "#d49c7a",
+   "#a9b98a",
+   "#d4b06c"
+  ]
+ },
+ {
+  "id": "zen-fuyu",
+  "label": "Zen · Fuyu (winter)",
+  "sw": [
+   "#1b1814",
+   "#a4b2bf",
+   "#a9b98a",
+   "#d4b06c"
+  ]
+ },
+ {
+  "id": "zen-haru",
+  "label": "Zen · Haru (spring)",
+  "sw": [
+   "#1b1814",
+   "#d8a0ac",
+   "#a9b98a",
+   "#d4b06c"
+  ]
+ },
+ {
+  "id": "zen-natsu",
+  "label": "Zen · Natsu (summer)",
+  "sw": [
+   "#1b1814",
+   "#93b8b2",
+   "#a9b98a",
+   "#d4b06c"
+  ]
+ }
+]
