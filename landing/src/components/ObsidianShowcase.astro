@@ -9,16 +9,21 @@ import schemes from '../data/obsidian-schemes.json';
 const first = ['zen', 'zen-haru', 'zen-natsu', 'zen-fuyu'];
 const ordered = [...first.map((id) => schemes.find((s) => s.id === id)!).filter(Boolean), ...schemes.filter((s) => !first.includes(s.id))];
 const files = ['Daily', 'Projects', 'Writing', 'Meetings'];
-// hero: the showcase is the top of /obsidian (h1, links to the docs); otherwise a section on the home page
-const { hero = false } = Astro.props;
-const H = hero ? 'h1' : 'h2';
+// page: the dashboard section on /obsidian (own heading, no install line); otherwise the teaser on the home page
+const { page = false } = Astro.props;
 ---
 
-<section id="obsidian" class:list={["obs-section", { "obs-hero": hero }]}>
+<section id={page ? "dashboard" : "obsidian"} class="obs-section">
   <div class="obs-head">
-    <div class="obs-kicker"><span class="lang-en">New · Obsidian</span><span class="lang-de">Neu · Obsidian</span></div>
-    <H class="obs-h"><span class="lang-en">Your suite, inside your vault</span><span class="lang-de">Deine Suite, mitten im Vault</span></H>
-    <p><span class="lang-en">Dashboard plugin and theme. Free and open source.</span><span class="lang-de">Dashboard-Plugin und Theme. Kostenlos, Open Source.</span></p>
+    {page ? <>
+      <div class="obs-kicker">Dashboard</div>
+      <h2 class="obs-h"><span class="lang-en">Your whole day in one view</span><span class="lang-de">Dein ganzer Tag in einer Ansicht</span></h2>
+      <p><span class="lang-en">Try the colour schemes below. Each section shows up only when its app is installed.</span><span class="lang-de">Probier unten die Farbschemata. Jeder Bereich erscheint nur, wenn seine App installiert ist.</span></p>
+    </> : <>
+      <div class="obs-kicker"><span class="lang-en">New · Obsidian</span><span class="lang-de">Neu · Obsidian</span></div>
+      <h2 class="obs-h"><span class="lang-en">Your suite, inside your vault</span><span class="lang-de">Deine Suite, mitten im Vault</span></h2>
+      <p><span class="lang-en">Dashboard plugin and theme. Free and open source.</span><span class="lang-de">Dashboard-Plugin und Theme. Kostenlos, Open Source.</span></p>
+    </>}
   </div>
 
   <div class="obs-stage">
@@ -56,21 +61,17 @@ const H = hero ? 'h1' : 'h2';
     </div>
   </div>
 
-  <div class="obs-install">
+  {!page && <div class="obs-install">
     <code><span class="p">$</span> missionctl obsidian install</code>
-    {hero
-      ? <a class="obs-more" href="/obsidian/docs"><span class="lang-en">Read the docs →</span><span class="lang-de">Zur Doku →</span></a>
-      : <a class="obs-more" href="/obsidian"><span class="lang-en">See the plugin →</span><span class="lang-de">Zum Plugin →</span></a>}
-  </div>
+    <a class="obs-more" href="/obsidian"><span class="lang-en">See the plugin →</span><span class="lang-de">Zum Plugin →</span></a>
+  </div>}
 </section>
 
 <style>
   .obs-section { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
   .obs-head { text-align: center; margin-bottom: 2.5rem; }
   .obs-kicker { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--color-terminal-green); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; }
-  .obs-hero { padding-top: 8rem; }
   .obs-head .obs-h { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--color-terminal-text); margin: 0 0 .75rem; letter-spacing: -.02em; }
-  .obs-hero .obs-h { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 900; line-height: 1.1; letter-spacing: -.03em; }
   .obs-head p { color: var(--color-terminal-dim); font-size: 1rem; line-height: 1.65; max-width: 660px; margin: 0 auto; }
 
   .obs-stage { perspective: 1600px; }

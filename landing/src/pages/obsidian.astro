@@ -1,79 +1,259 @@
 ---
 import Layout from '../components/Layout.astro';
 import ObsidianShowcase from '../components/ObsidianShowcase.astro';
+import schemes from '../data/obsidian-schemes.json';
 
-const features = [
-  { icon: '☑', en: ['Your day on one page', 'Tasks, calendar, mail, habits and the running timer. Tick off and start timers in place.'],
-    de: ['Dein Tag auf einer Seite', 'Aufgaben, Termine, Mail, Gewohnheiten und der laufende Timer. Direkt abhaken und Timer starten.'] },
-  { icon: '☀', en: ['Briefing and debrief', 'One click writes the morning plan into your daily note, and the evening summary below it.'],
-    de: ['Briefing und Debrief', 'Ein Klick schreibt den Plan für den Morgen in die Tagesnotiz und am Abend die Bilanz dazu.'] },
-  { icon: '✎', en: ['Writing, meetings, local AI', 'Word goals, meeting notes from events, summaries with Ollama on your own Mac.'],
-    de: ['Schreiben, Meetings, lokale KI', 'Wortziele, Besprechungsnotizen aus Terminen, Zusammenfassungen mit Ollama auf deinem Mac.'] },
+// [app, en title, en line, de title, de line]
+const modules = [
+  ['taskctl', 'To do', 'Today and overdue. Tick off in place, quick add “Milk tomorrow”.', 'Aufgaben', 'Heute und überfällig. Direkt abhaken, Schnelleingabe „Milch morgen“.'],
+  ['timectl', 'Timer', '▶ on a task starts it. The running timer sits on top and in the status bar.', 'Timer', '▶ bei einer Aufgabe startet ihn. Der laufende steht oben und in der Statusleiste.'],
+  ['missionctl', 'Inquiries', 'Requests from mail with the dates they ask for, free or booked. One click: task and reply draft.', 'Anfragen', 'Anfragen aus der Mail mit den gewünschten Terminen, frei oder belegt. Ein Klick: Aufgabe und Antwortentwurf.'],
+  ['calctl', 'Today & tomorrow', 'Your events, with ✎ for a meeting note.', 'Heute & morgen', 'Deine Termine, mit ✎ für eine Besprechungsnotiz.'],
+  ['mailctl', 'Mail', 'Unread mail, each with → task.', 'Mail', 'Ungelesene Mail, jede mit → Aufgabe.'],
+  ['habctl', 'Habits', 'Today’s habits and their streaks.', 'Gewohnheiten', 'Die Gewohnheiten von heute und ihre Serien.'],
+  ['postctl', 'Posts', 'What goes out in the next seven days.', 'Posts', 'Was in den nächsten sieben Tagen rausgeht.'],
+  ['', 'Countdowns', 'Your own dates, like “T-14 Christmas”.', 'Countdowns', 'Eigene Daten, etwa „T-14 Weihnachten“.'],
 ];
-const facts = [
-  ['MIT · free', 'MIT · kostenlos'],
+const writing = [
+  ['Focus mode', 'Closes the side panels, optionally with its own colour scheme.', 'Fokusmodus', 'Schließt die Seitenleisten, auf Wunsch mit eigenem Farbschema.'],
+  ['Writing progress', 'Folder, word goal, due date: words today, daily goal, a 14-day curve.', 'Schreibfortschritt', 'Ordner, Wortziel, Frist: Wörter heute, Tagesziel, 14-Tage-Kurve.'],
+  ['Meeting notes', 'From any event: title, time, place and attendees already filled in.', 'Besprechungsnotizen', 'Aus jedem Termin: Titel, Zeit, Ort und Teilnehmende schon eingetragen.'],
+  ['Tasks out', 'Sends a note’s open checkboxes to taskctl, after you confirm.', 'Aufgaben raus', 'Schickt die offenen Checkboxen einer Notiz an taskctl, nach Bestätigung.'],
+];
+const privacy = [
   ['No account, no telemetry', 'Kein Konto, keine Telemetrie'],
-  ['Desktop · macOS first', 'Desktop · zuerst macOS'],
+  ['Writes notes only when you click', 'Schreibt Notizen nur auf Klick'],
+  ['Mail and invites are defused before they land in a note', 'Mails und Einladungen werden entschärft, bevor sie in einer Notiz landen'],
+  ['Every release security-audited', 'Jede Version vor Veröffentlichung geprüft'],
 ];
+const bars = [3, 5, 2, 6, 4, 7, 5, 0, 6, 8, 5, 7, 9, 6];
 ---
 
 <Layout
   title="Obsidian plugin & theme — missionctl"
   description="The missionctl Obsidian plugin shows your tasks, calendar, mail, posts, timer and habits in your vault; the theme brings 31 colour schemes, dark and light. Free, open source, local-first."
 >
-  <ObsidianShowcase hero />
+  <section class="ob-hero">
+    <div class="ob-hero-grid">
+      <div>
+        <div class="ob-kicker">missionctl · Obsidian</div>
+        <h1><span class="lang-en">Plan, write and close your day in Obsidian</span><span class="lang-de">Den Tag in Obsidian planen, schreiben und abschließen</span></h1>
+        <p class="ob-lead"><span class="lang-en">A dashboard plugin for tasks, calendar, mail and habits, plus a theme with 31 colour schemes. Free, MIT licensed.</span><span class="lang-de">Ein Dashboard-Plugin für Aufgaben, Termine, Mail und Gewohnheiten, dazu ein Theme mit 31 Farbschemata. Kostenlos, MIT-Lizenz.</span></p>
+        <code class="ob-cmd"><span class="p">$</span> missionctl obsidian install</code>
+        <div class="ob-actions">
+          <a class="ob-btn ob-btn1" href="/obsidian/docs"><span class="lang-en">Read the docs</span><span class="lang-de">Zur Doku</span></a>
+          <a class="ob-btn ob-btn2" href="https://github.com/aeon022/missionctl-obsidian-plugin" target="_blank" rel="noopener"><span class="lang-en">View on GitHub ↗</span><span class="lang-de">Auf GitHub ansehen ↗</span></a>
+        </div>
+      </div>
+      <div class="ob-note" aria-hidden="true">
+        <div class="ob-note-path">Daily / 2026-12-11.md</div>
+        <div class="ob-note-body">
+          <div class="ob-note-h1"><span class="lang-en">Thursday, 11 December</span><span class="lang-de">Donnerstag, 11. Dezember</span></div>
+          <div class="ob-note-tag">briefing</div>
+          <div class="ob-note-h2"><span class="lang-en">Today</span><span class="lang-de">Heute</span></div>
+          <div class="ob-row"><span class="t">09:30</span> Team weekly</div>
+          <div class="ob-row"><span class="t">14:00</span> <span class="lang-en">Call with Studio North</span><span class="lang-de">Call mit Studio North</span></div>
+          <div class="ob-note-h2"><span class="lang-en">Open</span><span class="lang-de">Offen</span></div>
+          <div class="ob-row"><i class="cb on"></i><s><span class="lang-en">Send invoice to studio</span><span class="lang-de">Rechnung an Studio schicken</span></s></div>
+          <div class="ob-row"><i class="cb"></i><span class="lang-en">Finish grant proposal</span><span class="lang-de">Förderantrag fertigstellen</span></div>
+          <div class="ob-row"><i class="cb"></i><span class="lang-en">Book train to Vienna</span><span class="lang-de">Zug nach Wien buchen</span></div>
+          <div class="ob-note-h2">Mail</div>
+          <div class="ob-row"><span class="lang-en">2 unread · 1 inquiry</span><span class="lang-de">2 ungelesen · 1 Anfrage</span></div>
+          <div class="ob-note-tag">debrief</div>
+          <div class="ob-row"><span class="lang-en">3 done · 4 h 10 min tracked · 2/3 habits</span><span class="lang-de">3 erledigt · 4 h 10 min erfasst · 2/3 Gewohnheiten</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section class="ob-band">
+  <ObsidianShowcase page />
+
+  <section class="ob-sec ob-tint">
     <div class="ob-wrap">
-      <h2 class="ob-h2"><span class="lang-en">What the plugin does</span><span class="lang-de">Was das Plugin kann</span></h2>
-      <div class="ob-grid">
-        {features.map((f) => (
+      <h2 class="ob-h2"><span class="lang-en">Eight sections, one per app</span><span class="lang-de">Acht Bereiche, einer pro App</span></h2>
+      <div class="ob-grid ob-grid4">
+        {modules.map(([app, en, enl, de, del]) => (
           <div class="ob-card">
-            <div class="ob-icon" aria-hidden="true">{f.icon}</div>
-            <h3><span class="lang-en">{f.en[0]}</span><span class="lang-de">{f.de[0]}</span></h3>
-            <p><span class="lang-en">{f.en[1]}</span><span class="lang-de">{f.de[1]}</span></p>
+            <div class="ob-app">{app || <><span class="lang-en">built in</span><span class="lang-de">eingebaut</span></>}</div>
+            <h3><span class="lang-en">{en}</span><span class="lang-de">{de}</span></h3>
+            <p><span class="lang-en">{enl}</span><span class="lang-de">{del}</span></p>
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="ob-sec">
+    <div class="ob-wrap ob-split">
+      <div>
+        <div class="ob-kicker"><span class="lang-en">Writing</span><span class="lang-de">Schreiben</span></div>
+        <h2 class="ob-h2 ob-left"><span class="lang-en">For the thesis, the report, the minutes</span><span class="lang-de">Für Abschlussarbeit, Bericht und Protokoll</span></h2>
+        <div class="ob-list">
+          {writing.map(([en, enl, de, del]) => (
+            <div class="ob-li"><h3><span class="lang-en">{en}</span><span class="lang-de">{de}</span></h3><p><span class="lang-en">{enl}</span><span class="lang-de">{del}</span></p></div>
+          ))}
+        </div>
+      </div>
+      <div class="ob-panel" aria-hidden="true">
+        <div class="ob-panel-h"><span class="lang-en">Writing</span><span class="lang-de">Schreiben</span><b>72 %</b></div>
+        <div class="ob-kv"><span><span class="lang-en">today</span><span class="lang-de">heute</span></span><span><span class="lang-en">+640 words · goal 294</span><span class="lang-de">+640 Wörter · Ziel 294</span></span></div>
+        <div class="ob-kv"><span><span class="lang-en">total</span><span class="lang-de">gesamt</span></span><span><span class="lang-en">18,240 of 25,000</span><span class="lang-de">18.240 von 25.000</span></span></div>
+        <div class="ob-bar"><i style="width: 72%"></i></div>
+        <div class="ob-spark">{bars.map((v) => <i style={`height: ${8 + v * 6}px`}></i>)}</div>
+        <div class="ob-spark-l"><span class="lang-en">last 14 days</span><span class="lang-de">letzte 14 Tage</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ob-sec ob-tint">
+    <div class="ob-wrap ob-split ob-flip">
+      <div>
+        <div class="ob-kicker"><span class="lang-en">AI & study tools</span><span class="lang-de">KI & Studium</span></div>
+        <h2 class="ob-h2 ob-left"><span class="lang-en">AI that stays on your Mac</span><span class="lang-de">KI, die auf deinem Mac bleibt</span></h2>
+        <p class="ob-p"><span class="lang-en">Summarise a note, rewrite it in plain language or turn it into a mail draft with a local model in Ollama. Cloud providers are opt-in, and for interviews or minutes the plugin asks first.</span><span class="lang-de">Notizen zusammenfassen, in einfache Sprache bringen oder als Mailentwurf mit einem lokalen Modell in Ollama. Cloud-Anbieter nur auf Wunsch, und bei Interviews oder Protokollen fragt das Plugin vorher.</span></p>
+        <p class="ob-p"><span class="lang-en">For papers: citations from Zotero, quotes from PDFs, references via pandoc and a source check.</span><span class="lang-de">Für Arbeiten: Zitate aus Zotero, Belegstellen aus PDFs, Literaturliste über pandoc und ein Quellencheck.</span></p>
+      </div>
+      <div class="ob-flow" aria-hidden="true">
+        <div class="ob-node"><span class="lang-en">Your note</span><span class="lang-de">Deine Notiz</span></div>
+        <div class="ob-arrow"></div>
+        <div class="ob-node ob-node-on">Ollama · localhost</div>
+        <div class="ob-arrow"></div>
+        <div class="ob-node"><span class="lang-en">Summary in the note</span><span class="lang-de">Zusammenfassung in der Notiz</span></div>
+        <div class="ob-off"><span class="lang-en">Cloud: off until you pick a provider</span><span class="lang-de">Cloud: aus, bis du einen Anbieter wählst</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ob-sec">
+    <div class="ob-wrap">
+      <div class="ob-kicker ob-c">Theme</div>
+      <h2 class="ob-h2"><span class="lang-en">{schemes.length} colour schemes, the same as in your terminal</span><span class="lang-de">{schemes.length} Farbschemata, dieselben wie im Terminal</span></h2>
+      <div class="ob-schemes">
+        {schemes.map((s) => (
+          <span class="ob-scheme"><span class="ob-sw">{s.sw.map((c) => <i style={`background: ${c}`}></i>)}</span>{s.label}</span>
+        ))}
+      </div>
+      <code class="ob-cmd ob-cmd-c"><span class="p">$</span> missionctl theme zen-season <span class="m"><span class="lang-en"># switches with the seasons</span><span class="lang-de"># wechselt mit den Jahreszeiten</span></span></code>
+    </div>
+  </section>
+
+  <section class="ob-sec ob-tint">
+    <div class="ob-wrap">
+      <h2 class="ob-h2"><span class="lang-en">Local first, nothing sent behind your back</span><span class="lang-de">Lokal zuerst, nichts geht heimlich raus</span></h2>
       <ul class="ob-facts">
-        {facts.map(([en, de]) => <li><span class="lang-en">{en}</span><span class="lang-de">{de}</span></li>)}
+        {privacy.map(([en, de]) => <li><span class="lang-en">{en}</span><span class="lang-de">{de}</span></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="ob-close">
-    <h2 class="ob-h2"><span class="lang-en">Installed in one command</span><span class="lang-de">Mit einem Befehl installiert</span></h2>
-    <p><span class="lang-en">Puts plugin and theme into every vault. Your settings stay.</span><span class="lang-de">Legt Plugin und Theme in jeden Vault. Deine Einstellungen bleiben.</span></p>
-    <div class="ob-actions">
+  <section class="ob-sec ob-close">
+    <h2 class="ob-h2"><span class="lang-en">Set up in three steps</span><span class="lang-de">In drei Schritten eingerichtet</span></h2>
+    <ol class="ob-steps">
+      <li><code>missionctl obsidian install</code></li>
+      <li><span class="lang-en">Settings → Community plugins → missionctl</span><span class="lang-de">Einstellungen → Community-Plugins → missionctl</span></li>
+      <li><span class="lang-en">Settings → Appearance → Themes → missionctl</span><span class="lang-de">Einstellungen → Darstellung → Themes → missionctl</span></li>
+    </ol>
+    <div class="ob-actions ob-c">
       <a class="ob-btn ob-btn1" href="/obsidian/docs#install"><span class="lang-en">Read the install guide</span><span class="lang-de">Anleitung lesen</span></a>
-      <a class="ob-btn ob-btn2" target="_blank" rel="noopener" href="https://github.com/aeon022/missionctl-obsidian-plugin"><span class="lang-en">View on GitHub ↗</span><span class="lang-de">Auf GitHub ansehen ↗</span></a>
+      <a class="ob-btn ob-btn2" href="https://github.com/aeon022/missionctl-obsidian-theme" target="_blank" rel="noopener"><span class="lang-en">Theme on GitHub ↗</span><span class="lang-de">Theme auf GitHub ↗</span></a>
     </div>
   </section>
 </Layout>
 
 <style>
-  .ob-band { background: var(--color-terminal-surface); border-top: 1px solid var(--color-terminal-border); border-bottom: 1px solid var(--color-terminal-border); padding: 5rem 1.5rem; }
-  .ob-wrap { max-width: 1040px; margin: 0 auto; }
-  .ob-h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.02em; color: var(--color-terminal-text); margin: 0 0 2rem; text-align: center; }
-  .ob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .ob-card { background: var(--color-terminal-bg); border: 1px solid var(--color-terminal-border); border-radius: 10px; padding: 1.5rem; transition: border-color .2s, transform .2s; }
+  .ob-wrap { max-width: 1100px; margin: 0 auto; }
+  .ob-sec { padding: 5.5rem 1.5rem; }
+  .ob-tint { background: var(--color-terminal-surface); border-top: 1px solid var(--color-terminal-border); border-bottom: 1px solid var(--color-terminal-border); }
+  .ob-kicker { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--color-terminal-green); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .9rem; }
+  .ob-c { text-align: center; justify-content: center; }
+  .ob-h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--color-terminal-text); margin: 0 0 2.25rem; text-align: center; }
+  .ob-left { text-align: left; margin-bottom: 1.5rem; }
+  .ob-p { color: var(--color-terminal-dim); line-height: 1.7; margin: 0 0 1rem; }
+
+  .ob-hero { padding: 9rem 1.5rem 4rem; }
+  .ob-hero-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; }
+  .ob-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 900; line-height: 1.08; letter-spacing: -.03em; color: var(--color-terminal-text); margin: 0 0 1.25rem; }
+  .ob-lead { font-size: 1.1rem; color: var(--color-terminal-dim); line-height: 1.65; margin: 0 0 1.75rem; max-width: 34em; }
+  .ob-cmd { display: inline-block; background: var(--color-terminal-code-bg); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: .7rem 1.1rem; font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--color-terminal-text); margin-bottom: 1.5rem; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+  .ob-cmd .p { color: var(--color-terminal-green); }
+  .ob-cmd .m { color: var(--color-terminal-muted); }
+  .ob-cmd-c { display: block; width: fit-content; margin: 2rem auto 0; }
+
+  .ob-note { background: var(--color-terminal-code-bg); border: 1px solid var(--color-terminal-border); border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.35); overflow: hidden; font-size: .9rem; }
+  .ob-note-path { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--color-terminal-muted); padding: .6rem 1rem; border-bottom: 1px solid var(--color-terminal-border); }
+  .ob-note-body { padding: 1.1rem 1.4rem 1.4rem; color: var(--color-terminal-code-text); }
+  .ob-note-h1 { font-size: 1.3rem; font-weight: 800; color: var(--color-terminal-text); margin-bottom: .6rem; }
+  .ob-note-h2 { font-weight: 700; color: var(--color-terminal-text); margin: .8rem 0 .3rem; }
+  .ob-note-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--color-terminal-green); border: 1px solid var(--color-terminal-border); border-radius: 4px; padding: 0 .4rem; margin-top: .6rem; }
+  .ob-row { display: flex; align-items: center; gap: .55rem; line-height: 1.75; }
+  .ob-row .t { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--color-terminal-muted); }
+  .ob-row s { color: var(--color-terminal-muted); }
+  .cb { width: 13px; height: 13px; border: 1.5px solid var(--color-terminal-muted); border-radius: 3px; flex: none; }
+  .cb.on { background: var(--color-terminal-green); border-color: var(--color-terminal-green); }
+
+  .ob-grid { display: grid; gap: 1.1rem; }
+  .ob-grid4 { grid-template-columns: repeat(4, 1fr); }
+  .ob-card { background: var(--color-terminal-bg); border: 1px solid var(--color-terminal-border); border-radius: 10px; padding: 1.3rem; transition: border-color .2s, transform .2s; }
   .ob-card:hover { border-color: var(--color-terminal-green); transform: translateY(-2px); }
-  .ob-icon { font-size: 1.4rem; color: var(--color-terminal-green); margin-bottom: .75rem; }
-  .ob-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--color-terminal-text); margin: 0 0 .5rem; }
-  .ob-card p { color: var(--color-terminal-dim); font-size: .9rem; line-height: 1.6; margin: 0; }
-  .ob-facts { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--color-terminal-dim); }
-  .ob-facts li::before { content: '✓ '; color: var(--color-terminal-green); }
-  .ob-close { max-width: 640px; margin: 0 auto; padding: 5rem 1.5rem 6rem; text-align: center; }
-  .ob-close .ob-h2 { margin-bottom: .75rem; }
-  .ob-close p { color: var(--color-terminal-dim); margin: 0 0 2rem; }
-  .ob-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-  .ob-btn { display: inline-flex; align-items: center; min-height: 44px; padding: .75rem 1.5rem; border-radius: 8px; font-weight: 700; text-decoration: none; transition: transform .15s, background .15s, border-color .15s; }
-  .ob-btn { font-family: 'JetBrains Mono', monospace; font-size: .875rem; }
+  .ob-app { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--color-terminal-green); margin-bottom: .5rem; }
+  .ob-card h3, .ob-li h3 { font-size: 1rem; font-weight: 700; color: var(--color-terminal-text); margin: 0 0 .35rem; }
+  .ob-card p, .ob-li p { color: var(--color-terminal-dim); font-size: .88rem; line-height: 1.6; margin: 0; }
+
+  .ob-split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .ob-list { display: grid; gap: 1.1rem; }
+  .ob-li { border-left: 2px solid var(--color-terminal-border); padding-left: 1rem; }
+  .ob-panel, .ob-flow { background: var(--color-terminal-code-bg); border: 1px solid var(--color-terminal-border); border-radius: 12px; padding: 1.5rem; }
+  .ob-panel-h { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-terminal-text); border-bottom: 1px solid var(--color-terminal-border); padding-bottom: .6rem; margin-bottom: 1rem; }
+  .ob-panel-h b { color: var(--color-terminal-green); }
+  .ob-kv { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; color: var(--color-terminal-code-text); line-height: 2; }
+  .ob-kv span:first-child { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--color-terminal-muted); }
+  .ob-bar { height: 6px; border-radius: 3px; background: var(--color-terminal-border); margin: .8rem 0 1.4rem; overflow: hidden; }
+  .ob-bar i { display: block; height: 100%; background: var(--color-terminal-green); }
+  .ob-spark { display: flex; align-items: flex-end; gap: 6px; height: 64px; }
+  .ob-spark i { flex: 1; background: var(--color-terminal-green); opacity: .75; border-radius: 2px 2px 0 0; }
+  .ob-spark-l { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--color-terminal-muted); margin-top: .5rem; }
+
+  .ob-flip > :first-child { order: 2; }
+  .ob-flow { display: grid; justify-items: center; gap: .4rem; padding: 2rem 1.5rem; }
+  .ob-node { font-family: 'JetBrains Mono', monospace; font-size: .82rem; color: var(--color-terminal-text); border: 1px solid var(--color-terminal-border); border-radius: 8px; padding: .65rem 1.1rem; background: var(--color-terminal-bg); }
+  .ob-node-on { border-color: var(--color-terminal-green); color: var(--color-terminal-green); }
+  .ob-arrow { width: 2px; height: 26px; background: linear-gradient(var(--color-terminal-green), var(--color-terminal-border)); }
+  .ob-off { margin-top: 1rem; font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--color-terminal-muted); border: 1px dashed var(--color-terminal-border); border-radius: 8px; padding: .5rem .9rem; }
+
+  .ob-schemes { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 900px; margin: 0 auto; }
+  .ob-scheme { display: inline-flex; align-items: center; gap: .45rem; font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--color-terminal-code-text); border: 1px solid var(--color-terminal-border); border-radius: 999px; padding: .25rem .7rem .25rem .3rem; }
+  .ob-sw { display: inline-flex; border-radius: 999px; overflow: hidden; }
+  .ob-sw i { width: 9px; height: 16px; }
+
+  .ob-facts { list-style: none; padding: 0; margin: 0 auto; max-width: 900px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .ob-facts li { background: var(--color-terminal-bg); border: 1px solid var(--color-terminal-border); border-radius: 10px; padding: 1.1rem 1.25rem; color: var(--color-terminal-text); font-weight: 600; font-size: .95rem; }
+  .ob-facts li::before { content: '✓  '; color: var(--color-terminal-green); }
+
+  .ob-close { max-width: 720px; margin: 0 auto; padding-bottom: 6.5rem; }
+  .ob-steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 2.5rem; display: grid; gap: .75rem; }
+  .ob-steps li { counter-increment: s; display: flex; align-items: center; gap: 1rem; font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--color-terminal-text); border: 1px solid var(--color-terminal-border); border-radius: 10px; padding: .9rem 1.1rem; background: var(--color-terminal-code-bg); }
+  .ob-steps li::before { content: counter(s); flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--color-terminal-green); color: var(--color-terminal-bg); font-weight: 800; }
+  .ob-steps code { font-family: inherit; }
+
+  .ob-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .ob-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .75rem 1.5rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: .875rem; font-weight: 700; text-decoration: none; transition: transform .15s, filter .15s, border-color .15s, color .15s; }
   .ob-btn1 { background: var(--color-terminal-green); color: var(--color-terminal-bg); }
   .ob-btn1:hover { transform: translateY(-2px); filter: brightness(1.08); }
   .ob-btn2 { border: 1px solid var(--color-terminal-border); color: var(--color-terminal-text); }
   .ob-btn2:hover { border-color: var(--color-terminal-green); color: var(--color-terminal-green); }
   .ob-btn:active { transform: translateY(1px); }
-  @media (max-width: 860px) { .ob-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 480px) { .ob-actions { flex-direction: column; } .ob-btn { justify-content: center; } }
+
+  @media (max-width: 1000px) { .ob-grid4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) {
+    .ob-hero { padding-top: 7.5rem; }
+    .ob-hero-grid, .ob-split { grid-template-columns: 1fr; gap: 2.5rem; }
+    .ob-flip > :first-child { order: 0; }
+    .ob-facts { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .ob-grid4 { grid-template-columns: 1fr; }
+    .ob-actions { flex-direction: column; }
+    .ob-steps li { font-size: .78rem; }
+    .ob-cmd .m { display: none; }
+  }
 </style>
