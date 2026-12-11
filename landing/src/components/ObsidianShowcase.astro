@@ -9,12 +9,15 @@ import schemes from '../data/obsidian-schemes.json';
 const first = ['zen', 'zen-haru', 'zen-natsu', 'zen-fuyu'];
 const ordered = [...first.map((id) => schemes.find((s) => s.id === id)!).filter(Boolean), ...schemes.filter((s) => !first.includes(s.id))];
 const files = ['Daily', 'Projects', 'Writing', 'Meetings'];
+// hero: the showcase is the top of /obsidian (h1, links to the docs); otherwise a section on the home page
+const { hero = false } = Astro.props;
+const H = hero ? 'h1' : 'h2';
 ---
 
-<section id="obsidian" class="obs-section">
+<section id="obsidian" class:list={["obs-section", { "obs-hero": hero }]}>
   <div class="obs-head">
     <div class="obs-kicker"><span class="lang-en">New · Obsidian</span><span class="lang-de">Neu · Obsidian</span></div>
-    <h2><span class="lang-en">Your suite, inside your vault</span><span class="lang-de">Deine Suite, mitten im Vault</span></h2>
+    <H class="obs-h"><span class="lang-en">Your suite, inside your vault</span><span class="lang-de">Deine Suite, mitten im Vault</span></H>
     <p><span class="lang-en">Dashboard plugin and theme. Free and open source.</span><span class="lang-de">Dashboard-Plugin und Theme. Kostenlos, Open Source.</span></p>
   </div>
 
@@ -55,7 +58,9 @@ const files = ['Daily', 'Projects', 'Writing', 'Meetings'];
 
   <div class="obs-install">
     <code><span class="p">$</span> missionctl obsidian install</code>
-    <a class="obs-more" href="/obsidian"><span class="lang-en">Docs →</span><span class="lang-de">Doku →</span></a>
+    {hero
+      ? <a class="obs-more" href="/obsidian/docs"><span class="lang-en">Read the docs →</span><span class="lang-de">Zur Doku →</span></a>
+      : <a class="obs-more" href="/obsidian"><span class="lang-en">See the plugin →</span><span class="lang-de">Zum Plugin →</span></a>}
   </div>
 </section>
 
@@ -63,7 +68,9 @@ const files = ['Daily', 'Projects', 'Writing', 'Meetings'];
   .obs-section { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
   .obs-head { text-align: center; margin-bottom: 2.5rem; }
   .obs-kicker { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--color-terminal-green); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; }
-  .obs-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--color-terminal-text); margin: 0 0 .75rem; letter-spacing: -.02em; }
+  .obs-hero { padding-top: 8rem; }
+  .obs-head .obs-h { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--color-terminal-text); margin: 0 0 .75rem; letter-spacing: -.02em; }
+  .obs-hero .obs-h { font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 900; line-height: 1.1; letter-spacing: -.03em; }
   .obs-head p { color: var(--color-terminal-dim); font-size: 1rem; line-height: 1.65; max-width: 660px; margin: 0 auto; }
 
   .obs-stage { perspective: 1600px; }
