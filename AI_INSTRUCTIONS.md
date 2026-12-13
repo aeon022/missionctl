@@ -48,7 +48,8 @@ read commands; use that instead of parsing human-readable output.
 
 mailctl  — Email (Apple Mail)
   mailctl inbox --unread --json         → unread messages
-  mailctl search "query" --json         → search inbox
+  mailctl search "query" --json         → search all mailboxes (--since/--until YYYY-MM-DD); body is a preview
+  mailctl show ID --json                → one message with its full text
   mailctl send draft.md                 → send (Markdown, frontmatter below)
   mailctl draft draft.md                → save to Drafts instead of sending
 
