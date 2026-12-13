@@ -293,9 +293,9 @@ budgetctl (Liste: Datum, Betrag, Kategorie, unbeschriftete Konto-Spalte, Beschre
 in eigener Ansicht; darunter oft viel leerer Platz; zweizeilige Hinweisleiste).
 
 ### budgetctl
-- [ ] **Kopfzeile mit Monatsbilanz** über der Liste: Einnahmen · Ausgaben · Saldo · Sparquote, farbig;
+- [x] **Kopfzeile mit Monatsbilanz** über der Liste: Einnahmen · Ausgaben · Saldo · Sparquote, farbig;
   Monats-Tabs zeigen den Saldo des Monats (`2026-10 +412€`).
-- [ ] **Spaltenköpfe** (Date · Amount · Category · Account · Description) und eine **beschriftete
+- [x] **Spaltenköpfe** (Date · Amount · Category · Account · Description) und eine **beschriftete
   Konto-Spalte** (heute steht dort nur „—“); Betragsspalte rechtsbündig, Summe der Auswahl im Footer.
 - [ ] **Geteilte Ansicht** (ab ~120 Spalten, wie yazi/lazygit): links Liste, rechts Panel mit Vorschau
   der Buchung *oder* Insights; unter 120 Spalten wie bisher.
@@ -309,19 +309,19 @@ in eigener Ansicht; darunter oft viel leerer Platz; zweizeilige Hinweisleiste).
   `> 50€ ×`), per Klick/Taste entfernbar, statt nur `f` + Popup.
 - [ ] **Drill-down** (hledger-ui, k9s): Summary → Kategorie → Buchungen → Detail, `esc` zurück,
   Pfad als Breadcrumb in der Kopfzeile.
-- [ ] **Unkategorisierte Buchungen** als Zähler-Badge (`3 offen`) mit `c`-Schnellkorrektur-Schleife
+- [x] **Unkategorisierte Buchungen** (2026-12-13: Zähler in der Kopfzeile; Schnellkorrektur-Schleife offen) als Zähler-Badge (`3 offen`) mit `c`-Schnellkorrektur-Schleife
   (nächste unkategorisierte, Vorschlag aus Regeln/KI vorbelegt).
 - [ ] **Teilbuchungen sichtbar** (Bagels: „togglable splits“): `⊢`-Unterzeilen, ein-/ausklappbar.
 
 ### Alle Tools (Muster aus lazygit/k9s/btop/atuin)
-- [ ] **Kontextabhängige Fußzeile** (lazygit): zeigt nur die Tasten, die im aktuell fokussierten Bereich
+- [x] **Kontextabhängige Fußzeile** (2026-12-13: taskctl-Seitenleiste; die übrigen Tools haben keinen zweiten fokussierbaren Bereich) (lazygit): zeigt nur die Tasten, die im aktuell fokussierten Bereich
   gelten, statt immer alles; die volle Liste bleibt unter `?`.
 - [ ] **`:`-Befehlszeile mit Tab-Vervollständigung** und Verlauf (k9s); heute Palette ohne Verlauf.
 - [ ] **Fuzzy-Suche mit Treffer-Hervorhebung** überall gleich (fzf/atuin) und **Suche als Popup** über
   der Liste statt die Liste zu ersetzen.
 - [x] **Kopfzeile mit Kontext** (k9s): aktives Profil/Konto/Ordner, Sync-Alter, Anzahl, Filter — in Core
   als `header`-Baustein neben `statusbar`.
-- [ ] **Vorschau-Panel** (yazi): Detail rechts neben der Liste in mailctl, notectl, taskctl, diaryctl.
+- [x] **Vorschau-Panel** (gebaut: mailctl „Message“, notectl, diaryctl „Preview“, taskctl „Details“) (yazi): Detail rechts neben der Liste in mailctl, notectl, taskctl, diaryctl.
 - [ ] **Mini-Diagramme** (btop): Sparklines/Balken in timectl (Woche), habctl (Heatmap in der Liste),
   taskctl (erledigt pro Tag), diaryctl (Schreib-Streak).
 - [ ] **Themes** (btop/posting): zusätzlich zu `theme.yaml` Presets per Taste durchschalten, Vorschau live.
