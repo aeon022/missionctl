@@ -68,7 +68,7 @@ Entwürfe: `proposals/{receiptctl,rolodexctl,invoicectl,review,networth}/`. Name
 ## Kleine Tools: ASCIIForge, TermCast, CMS2MD (als Nächstes)
 - [ ] `[N]` Je Tool einen Schlüssel über den Checkout-Link mit dem Familien-Code holen und `license <schlüssel>` testen (Fremdschlüssel wird abgelehnt: geprüft)
 - [ ] `[N]` Entscheiden: auf npm veröffentlichen? (`termcast` ist vergeben → `@abteilung83/termcast`); bis dahin Installation per `github:aeon022/<Tool>`
-- [ ] `[C]` Tools weiter durchsehen: CMS2MD (Directus/Notion-Sync) gegen echte Instanz testen, TermCast GIF-Export, ASCIIForge-Optik; CI (GitHub Actions) für alle drei; README-Politur mit GIFs
+- [ ] `[C]` Tools weiter durchsehen: CMS2MD (Directus/Notion-Sync) gegen echte Instanz testen, TermCast GIF-Export, ASCIIForge-Optik; ~~CI (GitHub Actions) für alle drei~~ (vorhanden und grün, geprüft 2026-12-14); README-Politur mit GIFs
 - [ ] `[C]` Landing-Seite oder Abschnitt „Kleine Werkzeuge“ auf missionctl.sh
 
 ## So 25.10. – Sa 31.10.
@@ -91,7 +91,7 @@ Entwürfe: `proposals/{receiptctl,rolodexctl,invoicectl,review,networth}/`. Name
 
 ## Offen aus der Verbesserungsliste (nach dem Launch)
 - [ ] Man-Pages, einheitlicher `--json`-Rahmen, Gesundheits-Panel/Logs-Kopf in weiteren Tools, GIFs auf den Tool-Seiten, GIFs für mailctl/calctl (Demo-Quelle nötig)
-- [ ] `missionctl license activate`: Schlüssel nicht als Argument an die Tools reichen (Prozessliste), z. B. per Standardeingabe in allen Tools
+- [x] (erledigt, geprüft 2026-12-14: alle fünf Bundle-Tools lesen `-`/Standardeingabe, missionctl nutzt das) `missionctl license activate`: Schlüssel nicht als Argument an die Tools reichen (Prozessliste), z. B. per Standardeingabe in allen Tools
 - [ ] Neue Releases der Tools (Completions, Lizenz-Bereinigung); `release.sh` je Tool nach Okay
 - [ ] Raiffeisen/ELBA-Format (Beispieldatei nötig); weitere AT-Banken
 
@@ -101,7 +101,8 @@ Befund im Code: AppleScript-`body` liefert Checklisten und Bullets identisch (`<
 - [x] `[C]` (2026-10-25) Apple→Obsidian: `ChecklistState` im Mirror nutzen, Checklisten als `- [ ]`/`- [x]` schreiben; schlägt das Lesen fehl → Notiz überspringen und melden, nie als Bullets schreiben
 - [x] `[C]` (2026-10-25, auch `notectl write`/MCP `write_note`) Schutz: Apple-Notiz mit nativer Checkliste wird nie per `PushToApple`/`UpdateBody` überschrieben (Konflikt melden statt schreiben); Test dafür
 - [x] `[C]` (entschieden: Obsidian→Apple sperrt Checklisten-Notizen, Konflikt wird gemeldet) Entscheiden/prüfen, ob native Checkboxen aus Obsidian heraus überhaupt erzeugbar sind (AppleScript wohl nein); sonst Obsidian→Apple für Notizen mit Checkboxen sperren
-- [ ] `[C]` Tests: Round-Trip Apple→Obsidian→Apple, gemischte Listen, verschachtelt, Emoji; Probelauf nur mit Testnotizen/Wegwerf-Vault, vorher Backup von Vault und Notes
+- [x] `[C]` (2026-12-14, notectl 088f9d9: `internal/mirror/roundtrip_test.go`; dabei gefunden und behoben: verschachtelte Listen kamen in beide Richtungen flach an) Tests: Round-Trip Apple→Obsidian→Apple, gemischte Listen, verschachtelt, Emoji
+- [ ] `[N+C]` Probelauf nur mit Testnotizen/Wegwerf-Vault, vorher Backup von Vault und Notes
 - [ ] `[N+C]` Danach erst in `notectl.yaml`: `vault_path`, `sync_sources: apple,obsidian`, `mirror_apple_obsidian: true`. Übergang: nur `sync_sources` (lesend, ohne Mirror) wäre risikolos
 
 ## Multi-Device-Sync über Cloud-Ordner (nächste Tool-Überarbeitung)
@@ -185,7 +186,7 @@ postctl ist gepusht (`b838b8b`), Core `f71f85d` auch. Für die übrigen Tools:
 - [x] ~~**Theme-Zeile in den Settings** jedes Tools (Muster: postctl `cycleSettingDir` + `refreshStyles` über `theme.OnChange`). Achtung: Styles, die ein Tool auf Package-Ebene aus Theme-Farben baut (z. B. `dimStyle`), müssen beim Wechsel neu gebaut werden, sonst bleiben sie auf der alten Palette.
 - [x] ~~**Root-Zeiger** auf `missionctl-core` anheben~~ — mit dem Sicherheits-Commit erledigt; ursprünglich: (`git add missionctl-core && git commit`) — steht gerade als `M missionctl-core` offen.
 - [~] **Testregel in jedem Tool:** *teilweise* — Core `syncdir` entfernt in jedem Test-Binary die exportierten `*_DATA_DIR`-Variablen (2026-10-17). Offen: `TestMain` mit Wegwerf-`HOME` pro Paket. Ursprünglich: `TestMain` mit Wegwerf-`HOME` (Vorlage: postctl `*/testmain_test.go`). Vorfall 2026-10-16: ein Test (Enter auf eine per Zeilennummer gewählte Settings-Zeile) überschrieb die echte `~/.config/postctl/config.yaml` und rief Mastodon im Netz auf. Alle Tools prüfen: Tests, die `Save*`/Config/`exec` ohne `t.Setenv("HOME")` nutzen; Settings-Zeilen in Tests nie per Index wählen.
-- [ ] **UI-Ideen aus postctl zum Übertragen:** Gesundheits-Panel (Token-/Sync-Alter), einheitliche `:`-Palette, Spinner nur während des Ladens, Logs-Kopfbereich, Settings als mehrere umrandete Bereiche, Klick-Raster mit gemeinsamem Layout für Zeichnen und Hit-Test (Kalender-Muster), Onboarding-Checkliste im leeren Dashboard (die Checklisten in den Tools sind seit 2026-10-18 da; das Dashboard hat keinen leeren Zustand).
+- [ ] **UI-Ideen aus postctl zum Übertragen:** Gesundheits-Panel (Token-/Sync-Alter), einheitliche `:`-Palette, Spinner nur während des Ladens, Logs-Kopfbereich, Settings als mehrere umrandete Bereiche, Klick-Raster mit gemeinsamem Layout für Zeichnen und Hit-Test (Kalender-Muster), Onboarding-Checkliste im leeren Dashboard (die Checklisten in den Tools sind seit 2026-10-18 da; das Dashboard hat seit 350c317 einen Willkommensbildschirm, wenn kein Tool eingerichtet ist).
 - [x] stage.md / ROADMAP für die Suite nachziehen (erledigt 2026-10-18; postctl: Kalender-Tab, Profil-Schutz, Editor-Vorschau, Composer, Stats, Palette, Suche).
 
 ## Offen
