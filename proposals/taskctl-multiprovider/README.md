@@ -29,6 +29,8 @@
 2. **Google über Apple Erinnerungen:** macOS synchronisiert Google-Aufgaben nicht in Erinnerungen. Die Aussage im taskctl-README („Works with … Google accounts“) prüfen und gegebenenfalls korrigieren.
 3. **Anmeldemodell entscheiden** (siehe Entscheidungen).
 
+**Ergebnis 2026-12-15 (nur lesend):** Auf dem iMac sind drei Exchange-Konten (zwei Brücke, FH) mit Erinnerungen verbunden. Apple Erinnerungen und damit `taskctl lists` zeigen die To-Do-Standardliste „Aufgaben“ **und** selbst angelegte To-Do-Listen („Brücke Einkaufsliste“, „Verein/Bank“) samt offenen Aufgaben. Lesen trägt also. Noch offen: (a) Vergleich mit der To-Do-App, ob alle Listen ankommen; (b) Schreibtest (anlegen, erledigen, Fälligkeit, löschen) in einer Testliste, nicht in geteilten Brücke-Listen; (c) Verzögerung beim Abgleich. Fällt (b) positiv aus, entfällt Phase 3.
+
 ## Entscheidungen (vor Phase 1 zu treffen)
 
 | Frage | Optionen | Empfehlung |
