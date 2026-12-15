@@ -757,6 +757,7 @@ UI/UX (Suche, Help, Delete-Confirm, Kategorie-Breakdown, Detail-Popup) ✅ vorha
 - [x] EventKit bridge for Apple Reminders
 
 ### v0.5 — Multi-Provider (Q2 2027)
+Plan: [proposals/taskctl-multiprovider](proposals/taskctl-multiprovider/README.md) (2026-12-15, uTask → taskctl)
 - [ ] Google Tasks OAuth2
 - [ ] Microsoft To Do OAuth2
 - [x] `taskctl sync` — bidirectional sync
