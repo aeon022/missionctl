@@ -7,6 +7,9 @@ Punkte stehen in der Aufgabenliste.
 Plan und Begründungen: [`docs/LAUNCH-2026-11-01.md`](docs/LAUNCH-2026-11-01.md). **Nichts wird ohne Freigabe veröffentlicht, getaggt oder gepostet.**
 `[C]` = Claude legt an/erledigt (ab 19.10.) · `[N]` = Nutzer (du) · `[N+C]` = gemeinsam
 
+## Mi 16.12.2026
+- [ ] `[N+C]` **missionctl als App aufs iPhone:** Wege vergleichen (Web-App/PWA über das Dashboard, Remote-Zugriff auf den Mac, native Swift-App mit iCloud-Sync der Pods über `missionctl-core/syncdir`, Kurzbefehle/Widgets über MCP), Aufwand, Datenschutz, App-Store-Pflicht. Entscheidung am 16.12.
+
 ## Mo 19.10. – Sa 24.10.
 - [x] `[C]` **Family-Rabatt** um postctl Pro Yearly/Monthly erweitert (2026-10-18). Der alte Code stand versehentlich im Chat und wurde **ersetzt**; der neue liegt nur in `~/.config/missionctl/family-code` (0600)
 - [x] `[C]` `SUPPORT.md` in allen Repos + Support-Seiten (beide Sites live, 2026-10-19; hello@abteilung83.com, 3–5 Arbeitstage); Antwortzeit ehrlich — du nennst die Adresse und Zeit
