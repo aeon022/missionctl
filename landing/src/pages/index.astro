@@ -751,6 +751,11 @@ const faqLd = {
     .how-steps      { flex-direction: column !important; align-items: center !important; }
     .how-arrow      { transform: rotate(90deg); }
   }
+  /* Small and short screens (phones, foldables like the iPhone Duo): less air above the hero so the
+     buttons are on the first screen; the scene moves below the text anyway */
+  @media (max-width: 900px), (max-height: 700px) {
+    #hero-section { padding-top: 2.5rem !important; padding-bottom: 3rem !important; min-height: auto !important; }
+  }
   @media (max-width: 580px) {
     .apps-grid    { grid-template-columns: 1fr !important; }
     .pricing-grid { grid-template-columns: 1fr !important; }

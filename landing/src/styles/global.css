@@ -664,3 +664,9 @@ main { max-width: 100%; }
 /* Controls need a visible edge (WCAG 1.4.11, 3:1). The page uses inline styles with the hairline border color, hence !important. */
 .hero-cta-secondary, [class*="cta-secondary"], .theme-tab, input:not([type="checkbox"]):not([type="radio"]), select, textarea { border-color: var(--color-terminal-border-strong) !important; }
 .theme-tab[aria-pressed="true"], .theme-tab:hover { border-color: var(--color-terminal-green) !important; }
+
+/* Phones and short screens (e.g. iPhone Duo folded 382×580, unfolded 890×626): the fixed header already
+   reserves its height, so the hero needs little extra air or the buttons drop below the first screen */
+@media (max-width: 900px), (max-height: 700px) {
+  .app-hero, .ob-hero { padding-top: 2.5rem !important; }
+}
