@@ -1,6 +1,6 @@
 # missionctl am iPhone: Kurzbefehle + iCloud-Inbox
 
-Stand: 16.12.2026 · Status: Entwurf, wartet auf Freigabe
+Stand: 16.12.2026 · Status: freigegeben
 
 ## Wozu
 
@@ -10,7 +10,7 @@ Erstmal nur für den Eigengebrauch. Ein App-Store-Produkt ist ausdrücklich nich
 
 ## Ziele
 
-- Am iPhone fünf Dinge eintragen: Ausgabe, Beleg, Gewohnheit, Timer, Medikament.
+- Am iPhone vier Dinge eintragen: Ausgabe, Beleg, Gewohnheit, Timer.
 - Eine Tagesübersicht am iPhone lesen.
 - Es funktioniert offline und ohne Server. Der Mac muss beim Eintragen nicht laufen.
 - Kein Eintrag geht verloren, auch keiner mit Fehler.
@@ -20,6 +20,7 @@ Erstmal nur für den Eigengebrauch. Ein App-Store-Produkt ist ausdrücklich nich
 
 - keine eigene iPhone-App, kein App Store, keine Web-App
 - Aufgaben und Notizen bleiben bei Erinnerungen und Notizen
+- **Gesundheitsdaten (healthctl) sind bewusst ausgeschlossen:** keine Eingabe, keine Namen und keine Zahlen in `listen.json` oder `uebersicht.html`. healthctl-Daten verlassen den Mac nicht (Entscheidung 16.12.2026, steht so auch auf der Landingpage)
 - kein Bearbeiten oder Löschen vom Handy aus, nur Neues anlegen
 - keine Live-Daten: Die Übersicht ist so aktuell wie der letzte Lauf am Mac
 
@@ -62,7 +63,6 @@ Name: `<ISO-Zeit>-<art>-<zufall>.json`, also eindeutig und nach Zeit sortiert.
 {"v":1, "art":"gewohnheit", "zeit":"…", "daten":{"name":"Laufen"}}
 {"v":1, "art":"timer", "zeit":"…", "daten":{"aktion":"start", "aufgabe":"Website", "projekt":"a83"}}
 {"v":1, "art":"timer", "zeit":"…", "daten":{"aktion":"stop"}}
-{"v":1, "art":"medikament", "zeit":"…", "daten":{"name":"…", "status":"genommen"}}
 ```
 
 ### Zuordnung zu den Tools
@@ -73,7 +73,6 @@ Name: `<ISO-Zeit>-<art>-<zufall>.json`, also eindeutig und nach Zeit sortiert.
 | beleg | `receiptctl add <foto>` | nichts |
 | gewohnheit | `habctl check <name> --date <datum>` | nichts |
 | timer | `timectl start <aufgabe> -p <projekt>` / `timectl stop` | **`--at <zeit>` für start und stop** |
-| medikament | `healthctl take/skip <name>` | **`--at <zeit>`** (heute immer „jetzt“; nötig für pünktlich/verspätet) |
 
 ### `missionctl inbox`
 
@@ -95,7 +94,6 @@ Eine eigenständige Seite ohne externe Dateien, im Stil des Dashboards und für 
 - offene Gewohnheiten
 - Budget im Monat
 - laufender Timer
-- Medikamente heute
 - Zeitstempel „Stand: …“
 - Hinweis bei Einträgen in `failed/`
 
@@ -105,7 +103,6 @@ Die Auswahllisten für die Kurzbefehle:
 - Budget-Kategorien
 - heutige Gewohnheiten
 - Timer-Projekte und zuletzt verwendete Aufgaben
-- heutige Medikamente
 - ob gerade ein Timer läuft
 
 ### Kurzbefehle
@@ -116,12 +113,11 @@ Ein Kurzbefehl „missionctl“ mit Menü, dazu einzeln aufrufbare Kurzbefehle p
 
 - Go-Struktur von `missionctl inbox` und ob die Tools als CLI oder direkt als Go-Paket aufgerufen werden. CLI ist der Standard, weil es den Weg schon gibt.
 - Aussehen von `uebersicht.html` innerhalb des bestehenden Dashboard-Stils.
-- Wie `--at` in timectl und healthctl umgesetzt wird.
+- Wie `--at` in timectl umgesetzt wird.
 
 ## Getroffene Annahmen (von Claude, bitte prüfen)
 
-- V1 umfasst genau diese fünf Eingaben.
+- V1 umfasst genau diese vier Eingaben.
 - Der Mac, der gerade wach ist, verarbeitet. Bei zwei Macs verhindert eine Sperre die doppelte Verarbeitung.
 - Ein Timer-Start vom Handy, während schon ein Timer läuft, scheitert wie am Mac („already running“) und landet in `failed/`. `listen.json` meldet dem Kurzbefehl, ob ein Timer läuft, damit das selten passiert.
-- `healthctl --at` wählt wie `take` heute den frühesten offenen Termin des Tages, nur bezogen auf den angegebenen Zeitpunkt.
 - Der Zugriff auf iCloud Drive klappt aus dem LaunchAgent, weil missionctl signiert ist und Festplattenvollzugriff hat. Das muss beim Bau geprüft werden.
