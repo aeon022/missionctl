@@ -8,7 +8,9 @@ Plan und Begründungen: [`docs/LAUNCH-2026-11-01.md`](docs/LAUNCH-2026-11-01.md)
 `[C]` = Claude legt an/erledigt (ab 19.10.) · `[N]` = Nutzer (du) · `[N+C]` = gemeinsam
 
 ## Mi 16.12.2026
-- [ ] `[N+C]` **missionctl als App aufs iPhone:** Wege vergleichen (Web-App/PWA über das Dashboard, Remote-Zugriff auf den Mac, native Swift-App mit iCloud-Sync der Pods über `missionctl-core/syncdir`, Kurzbefehle/Widgets über MCP), Aufwand, Datenschutz, App-Store-Pflicht. Entscheidung am 16.12.
+- [x] `[N+C]` **missionctl am iPhone** (entschieden + gebaut 2026-12-16): keine App, keine Web-App, sondern Apple-Kurzbefehle + iCloud-Inbox (`proposals/iphone-kurzbefehle/`). Ausgabe, Beleg, Gewohnheit, Timer Start/Stopp, Übersicht; `missionctl inbox` + LaunchAgent `sh.missionctl.inbox`; timectl `--at`. **Gesundheitsdaten bewusst ausgeschlossen** (steht so auf der Landingpage)
+  - [ ] `[N]` Kurzbefehle aus `extras/shortcuts/` am Mac importieren, am iPhone in Ordner „missionctl“ + Widget, je einmal ausprobieren (Rückmeldung: was hakt)
+  - [ ] `[C]` Release von missionctl + timectl (vorher Sicherheits-Audit laut `RELEASING.md`); bis dahin steht auf der Landingpage „Kommt mit dem nächsten Release“
 
 ## Mo 19.10. – Sa 24.10.
 - [x] `[C]` **Family-Rabatt** um postctl Pro Yearly/Monthly erweitert (2026-10-18). Der alte Code stand versehentlich im Chat und wurde **ersetzt**; der neue liegt nur in `~/.config/missionctl/family-code` (0600)
