@@ -555,14 +555,19 @@ const isAppPage = apps.some(a => a.href === currentPath);
       trigger.setAttribute('aria-expanded', 'false');
     };
 
-    wrapper.addEventListener('mouseenter', open,          { signal });
-    wrapper.addEventListener('mouseleave', scheduleClose, { signal });
-    panel.addEventListener('mouseenter',   cancelClose,   { signal });
-    panel.addEventListener('mouseleave',   scheduleClose, { signal });
+    // Hover only for a real mouse: on touch a tap fires mouseenter (open) and then click (toggle → close)
+    const mouse = (fn: () => void) => (e: PointerEvent) => { if (e.pointerType === 'mouse') fn(); };
+    // a click right after hover-open keeps it open instead of toggling it shut
+    let hoverOpenedAt = 0;
+    const hoverOpen = () => { if (!panel.classList.contains('open')) hoverOpenedAt = Date.now(); open(); };
+    wrapper.addEventListener('pointerenter', mouse(hoverOpen),     { signal });
+    wrapper.addEventListener('pointerleave', mouse(scheduleClose), { signal });
+    panel.addEventListener('pointerenter',   mouse(cancelClose),   { signal });
+    panel.addEventListener('pointerleave',   mouse(scheduleClose), { signal });
 
     trigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      panel.classList.contains('open') ? closeNow() : open();
+      if (panel.classList.contains('open') && Date.now() - hoverOpenedAt > 600) closeNow(); else open();
     }, { signal });
 
     document.addEventListener('click', (e) => {
