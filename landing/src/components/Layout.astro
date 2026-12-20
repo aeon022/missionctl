@@ -12,7 +12,6 @@ import Nav from './Nav.astro';
 import Footer from './Footer.astro';
 import CookieNotice from './CookieNotice.astro';
 import AnnouncementBar from './AnnouncementBar.astro';
-import StickyPricingBar from './StickyPricingBar.astro';
 import { ClientRouter } from 'astro:transitions';
 
 export interface Props {
@@ -247,7 +246,6 @@ const jsonLdBlocks = [organizationLd, primaryLd, breadcrumbLd].filter(Boolean);
     </main>
     <Footer />
     <CookieNotice />
-    <StickyPricingBar />
 
     <!-- Back to top — circular scroll-progress ring -->
     <button id="back-to-top" aria-label="Back to top">
