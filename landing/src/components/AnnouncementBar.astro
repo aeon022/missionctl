@@ -154,6 +154,11 @@
 </style>
 
 <script>
+  // Bar leaves with the first scroll, comes back at the top (listener once: ClientRouter re-fires page-load)
+  const away = () => document.documentElement.classList.toggle('ann-away', window.scrollY > 8);
+  window.addEventListener('scroll', away, { passive: true });
+  document.addEventListener('astro:page-load', away);
+
   document.addEventListener('astro:page-load', () => {
     document.getElementById('ann-close')?.addEventListener('click', () => {
       try { localStorage.setItem('missionctl_bar_closed', '1'); } catch (_) {}
