@@ -15,3 +15,6 @@ postctl/
 .dev/
 go.work
 go.work.sum
+
+# built MCP bundles (scripts/mcpb.py)
+/build/
