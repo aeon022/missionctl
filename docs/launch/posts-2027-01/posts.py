@@ -81,6 +81,21 @@ missionctl is a set of small terminal apps that work alone or together. Each one
 (Screenshot shows demo data.)
 
 https://missionctl.sh""")
+P["6-local"] = ("local.png", "terminal commands that switch missionctl to a local Ollama model",
+"""AI on your own Mac, no API key.
+
+missionctl works with Ollama: set MISSIONCTL_PROVIDER=ollama and your daily plan is written by a local model.
+
+https://missionctl.sh""",
+"""AI on your own Mac, no API key.
+
+The AI features in missionctl also run on a local model through Ollama. Set MISSIONCTL_PROVIDER=ollama (each tool has its own variable, e.g. MAILCTL_PROVIDER) and prompts stay on your machine. Set it explicitly: if a cloud API key is in your environment, that would be picked first.
+
+What "local" does not mean: your mail still arrives through your mail provider, and synced calendars and tasks still sync. It means no AI company gets to read them.
+
+The daily plan is free. AI features inside the single apps are part of the optional one-time bundle.
+
+https://missionctl.sh""")
 # X counts every link as 23 characters
 def xlen(s): return len(re.sub(r"https?://\S+", "x" * 23, s))
 for name, (img, alt, short, long) in P.items():
