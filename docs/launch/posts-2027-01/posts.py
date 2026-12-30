@@ -96,6 +96,14 @@ What "local" does not mean: your mail still arrives through your mail provider, 
 The daily plan is free. AI features inside the single apps are part of the optional one-time bundle.
 
 https://missionctl.sh""")
+# The Bundle discount goes in front of the closing link block; wallctl is free and gets none.
+CODE = "Bundle: 30% off with code L4uNch26 until June 30, 2027."
+def with_code(text):
+    head, _, tail = text.rpartition("\n\n")
+    return f"{head}\n\n{CODE}\n\n{tail}"
+for name, (img, alt, short, long) in list(P.items()):
+    if name != "1-wallctl":
+        P[name] = (img, alt, with_code(short), with_code(long))
 # X counts every link as 23 characters
 def xlen(s): return len(re.sub(r"https?://\S+", "x" * 23, s))
 for name, (img, alt, short, long) in P.items():
